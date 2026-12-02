@@ -10,7 +10,8 @@
     "postinstall": "prisma generate",
     "import:notion": "tsx --env-file=.env --env-file=.env.local scripts/import-notion.ts",
     "seed:demo": "tsx --env-file=.env --env-file=.env.local scripts/seed-demo.ts",
-    "import:csv": "tsx --env-file=.env --env-file=.env.local scripts/import-csv.ts"
+    "import:csv": "tsx --env-file=.env --env-file=.env.local scripts/import-csv.ts",
+    "reset:password": "tsx scripts/reset-password.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

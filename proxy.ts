@@ -5,10 +5,13 @@ import type { NextRequest } from 'next/server'
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  // Allow auth endpoints, login, and register pages through
+  // Allow auth endpoints, login, and register pages through.
+  // /api/ingest and /api/cron check their own bearer secret inside the route.
   if (
     pathname.startsWith('/api/auth') ||
     pathname.startsWith('/api/register') ||
+    pathname.startsWith('/api/ingest') ||
+    pathname.startsWith('/api/cron') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/register')
   ) {
