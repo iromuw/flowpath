@@ -12,6 +12,9 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith('/api/register') ||
     pathname.startsWith('/api/ingest') ||
     pathname.startsWith('/api/cron') ||
+    pathname.startsWith('/api/password-reset') ||
+    pathname.startsWith('/forgot-password') ||
+    pathname.startsWith('/reset-password') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/register')
   ) {
