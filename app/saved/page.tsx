@@ -5,11 +5,23 @@ import { SavedJob } from '@/lib/types'
 import { PageShell } from '@/app/components/PageShell'
 import { SaveJobModal } from './SaveJobModal'
 
+// Only link http(s) URLs — job_url can be typed by hand in SaveJobModal, so never render e.g. javascript: links.
+const safeUrl = (url: string | null) => (url && /^https?:\/\//i.test(url) ? url : null)
+
 function SavedJobCard({ job }: { job: SavedJob }) {
+  const url = safeUrl(job.job_url)
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
       <div className="flex items-start justify-between gap-2 mb-1">
-        <h3 className="text-sm font-medium text-[#1A2520] leading-snug">{job.job_title}</h3>
+        <h3 className="text-sm font-medium text-[#1A2520] leading-snug">
+          {url ? (
+            <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0FA878] hover:underline">
+              {job.job_title}
+            </a>
+          ) : (
+            job.job_title
+          )}
+        </h3>
       </div>
       <p className="text-xs text-[#4A8C7E]">
         {job.company}
@@ -21,9 +33,22 @@ function SavedJobCard({ job }: { job: SavedJob }) {
       {job.notes && (
         <p className="text-xs text-[#4A8C7E] mt-2 line-clamp-2">{job.notes}</p>
       )}
-      <p className="text-[10px] text-[#8AADA8] mt-3">
-        Saved {new Date(job.created_at).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric' })}
-      </p>
+      <div className="flex items-center justify-between gap-2 mt-3">
+        <p className="text-[10px] text-[#8AADA8]">
+          Saved {new Date(job.created_at).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric' })}
+          {job.platform ? ` · ${job.platform.name}` : ''}
+        </p>
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-medium text-[#0FA878] hover:text-[#0D9068] hover:underline whitespace-nowrap"
+          >
+            Open job ↗
+          </a>
+        )}
+      </div>
     </div>
   )
 }
