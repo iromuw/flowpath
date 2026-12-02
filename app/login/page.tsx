@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import Link from 'next/link'
 
 export default function LoginPage() {
   const [error, setError] = useState('')
@@ -50,19 +51,22 @@ export default function LoginPage() {
               type="email"
               required
               autoComplete="email"
-              placeholder="demo@flowpath.app"
               className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#1A2520] mb-1.5">Password</label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-xs font-medium text-[#1A2520]">Password</label>
+              <Link href="/forgot-password" className="text-xs text-[#4A8C7E] hover:text-[#0FA878] hover:underline">
+                Forgot password?
+              </Link>
+            </div>
             <input
               name="password"
               type="password"
               required
               autoComplete="current-password"
-              placeholder="demo1234"
               className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
             />
           </div>
