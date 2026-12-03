@@ -13,7 +13,7 @@ export function TopCompanies({ data }: TopCompaniesProps) {
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] px-4 py-4 md:px-6 hover:border-[rgba(26,101,90,0.30)] transition-colors">
       <div className="mb-4">
-        <span className="text-sm font-medium text-[#1A2520]">Top companies</span>
+        <h2 className="text-sm font-medium text-[#1A2520]">Top companies</h2>
         <p className="text-xs text-[#3F786C] mt-0.5">Most applied-to companies</p>
       </div>
       {data.length === 0 ? (

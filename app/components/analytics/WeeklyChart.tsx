@@ -27,9 +27,15 @@ export function WeeklyChart({ data }: WeeklyChartProps) {
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
       <div className="mb-4">
-        <span className="text-sm font-medium text-[#1A2520]">Applications over time</span>
+        <h2 className="text-sm font-medium text-[#1A2520]">Applications over time</h2>
         <p className="text-xs text-[#3F786C] mt-0.5">Weekly applications submitted (last 12 weeks)</p>
       </div>
+      {/* Text alternative for screen readers. */}
+      <ul className="sr-only">
+        {chartData.map((d) => (
+          <li key={d.week}>{`Week of ${d.weekLabel}: ${d.count}`}</li>
+        ))}
+      </ul>
       <ResponsiveContainer width="100%" height={200}>
         <LineChart data={chartData} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(26,101,90,0.15)" />

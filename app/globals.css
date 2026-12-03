@@ -37,3 +37,22 @@
 * {
   box-sizing: border-box;
 }
+
+/* Keyboard focus indicator. Unlayered, so it wins over `focus:outline-none` utilities on buttons
+   and links. Form fields keep their existing focus border/ring. The default colour is >= 3:1 on
+   the light surfaces; the dark sidebar sets --fp-focus to the lighter brand green. */
+:where(a, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--fp-focus, #0B7D59);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

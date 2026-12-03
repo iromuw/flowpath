@@ -8,7 +8,7 @@ export function PlatformTable({ data }: PlatformTableProps) {
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] overflow-hidden hover:border-[rgba(26,101,90,0.30)] transition-colors">
       <div className="px-4 py-3 border-b border-[rgba(26,101,90,0.15)]">
-        <span className="text-sm font-medium text-[#1A2520]">Platform performance</span>
+        <h2 className="text-sm font-medium text-[#1A2520]">Platform performance</h2>
       </div>
       {data.length === 0 ? (
         <p className="px-4 py-8 text-sm text-[#3F786C] text-center">No data yet.</p>

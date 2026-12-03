@@ -44,9 +44,15 @@ export function StatusBarChart({ byStatus }: StatusBarChartProps) {
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
       <div className="mb-4">
-        <span className="text-sm font-medium text-[#1A2520]">Status breakdown</span>
+        <h2 className="text-sm font-medium text-[#1A2520]">Status breakdown</h2>
         <p className="text-xs text-[#3F786C] mt-0.5">Applications per status</p>
       </div>
+      {/* Text alternative for screen readers. */}
+      <ul className="sr-only">
+        {data.map((d) => (
+          <li key={d.status}>{`${d.name}: ${d.count}`}</li>
+        ))}
+      </ul>
       <ResponsiveContainer width="100%" height={220}>
         <BarChart
           layout="vertical"
