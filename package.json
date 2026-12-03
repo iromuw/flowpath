@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "import:notion": "tsx --env-file=.env --env-file=.env.local scripts/import-notion.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "import:csv": "tsx --env-file=.env --env-file=.env.local scripts/import-csv.ts",
     "reset:password": "tsx scripts/reset-password.ts",
