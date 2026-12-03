@@ -60,6 +60,14 @@ describe('GET /api/cron/check-no-reply — auth', () => {
     expect(res.status).toBe(401)
     expect(db.application.findMany).not.toHaveBeenCalled()
   })
+
+  it('fails closed (401) when CRON_SECRET is not configured, even for "Bearer undefined"', async () => {
+    vi.stubEnv('CRON_SECRET', undefined)
+    for (const header of ['Bearer undefined', 'Bearer ', 'Bearer']) {
+      expect((await GET(req(header))).status).toBe(401)
+    }
+    expect(db.application.findMany).not.toHaveBeenCalled()
+  })
 })
 
 describe('GET /api/cron/check-no-reply — selection', () => {
