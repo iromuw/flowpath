@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import Link from 'next/link'
 
 const inputClass =
@@ -10,6 +10,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
   const [loading, setLoading] = useState(false)
+  const uid = useId()
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -72,9 +73,19 @@ export function ResetPasswordForm({ token }: { token: string }) {
         <label htmlFor="confirm" className="block text-xs font-medium text-[#1A2520] mb-1.5">
           Repeat new password
         </label>
-        <input id="confirm" name="confirm" type="password" required minLength={8} autoComplete="new-password" className={inputClass} />
+        <input
+          id="confirm"
+          name="confirm"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${uid}-error` : undefined}
+          type="password"
+          required
+          minLength={8}
+          autoComplete="new-password"
+          className={inputClass}
+        />
       </div>
-      {error && <p className="text-xs text-[#C0392B] text-center -mt-1">{error}</p>}
+      {error && <p id={`${uid}-error`} role="alert" className="text-xs text-[#C0392B] text-center -mt-1">{error}</p>}
       <button
         type="submit"
         disabled={loading}
