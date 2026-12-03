@@ -12,3 +12,9 @@ declare module 'vitest' {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
   interface Assertion<T = any> extends AxeMatchers {}
 }
+
+// jsdom has no canvas. axe probes one for its colour-contrast check, which can't produce a real
+// result in jsdom anyway (contrast was measured separately), so stub it to keep test output clean.
+if (typeof HTMLCanvasElement !== 'undefined') {
+  HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext
+}
