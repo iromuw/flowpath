@@ -112,12 +112,12 @@ export default function PlatformsPage() {
               setAddError(null)
             }}
             placeholder="e.g. LinkedIn, Indeed"
-            className="flex-1 px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder-[#8AADA8] focus:outline-none focus:border-[#0FA878] transition-colors"
+            className="flex-1 px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder-[#51736E] focus:outline-none focus:border-[#0FA878] transition-colors"
           />
           <button
             type="submit"
             disabled={adding || !newName.trim()}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1.5"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-1.5"
           >
             {adding ? (
               <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -140,7 +140,7 @@ export default function PlatformsPage() {
           <h2 className="text-sm font-semibold text-[#1A2520]">
             My platforms
             {!loading && (
-              <span className="ml-2 text-xs font-normal text-[#4A8C7E]">
+              <span className="ml-2 text-xs font-normal text-[#3F786C]">
                 {platforms.length}
               </span>
             )}
@@ -149,10 +149,10 @@ export default function PlatformsPage() {
 
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="w-6 h-6 border-2 border-[rgba(26,101,90,0.15)] border-t-[#4A8C7E] rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
           </div>
         ) : platforms.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm text-[#8AADA8]">
+          <div className="px-6 py-10 text-center text-sm text-[#51736E]">
             No platforms added yet
           </div>
         ) : (
@@ -177,14 +177,14 @@ export default function PlatformsPage() {
 
                 <span
                   className={`flex-1 text-sm ${
-                    platform.is_active ? 'text-[#1A2520]' : 'text-[#8AADA8]'
+                    platform.is_active ? 'text-[#1A2520]' : 'text-[#51736E]'
                   }`}
                 >
                   {platform.name}
                 </span>
 
                 {!platform.is_active && (
-                  <span className="text-[10px] text-[#8AADA8] bg-[#F1F3F4] px-2 py-0.5 rounded">
+                  <span className="text-[10px] text-[#51736E] bg-[#F1F3F4] px-2 py-0.5 rounded">
                     Disabled
                   </span>
                 )}
@@ -194,10 +194,10 @@ export default function PlatformsPage() {
                   onClick={() => handleDelete(platform.id)}
                   disabled={deletingId === platform.id}
                   title="Delete"
-                  className="w-7 h-7 flex items-center justify-center rounded-lg text-[#8AADA8] hover:text-[#C0392B] hover:bg-[#F5E8E8] transition-colors disabled:opacity-40"
+                  className="w-7 h-7 flex items-center justify-center rounded-lg text-[#51736E] hover:text-[#C0392B] hover:bg-[#F5E8E8] transition-colors disabled:opacity-40"
                 >
                   {deletingId === platform.id ? (
-                    <span className="w-3 h-3 border-2 border-[#8AADA8]/40 border-t-[#8AADA8] rounded-full animate-spin" />
+                    <span className="w-3 h-3 border-2 border-[#51736E]/40 border-t-[#51736E] rounded-full animate-spin" />
                   ) : (
                     <Trash2 size={14} />
                   )}

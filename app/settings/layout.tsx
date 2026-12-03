@@ -30,8 +30,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                 href={tab.href}
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                   active
-                    ? 'border-[#0FA878] text-[#0FA878]'
-                    : 'border-transparent text-[#4A8C7E] hover:text-[#1A2520]'
+                    ? 'border-[#0FA878] text-[#0B7D59]'
+                    : 'border-transparent text-[#3F786C] hover:text-[#1A2520]'
                 }`}
               >
                 {tab.label}
@@ -39,9 +39,9 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
             )
           })}
           {/* Coming soon placeholder */}
-          <span className="px-4 py-3 text-sm font-medium border-b-2 border-transparent text-[#8AADA8] cursor-not-allowed flex items-center gap-1.5">
+          <span className="px-4 py-3 text-sm font-medium border-b-2 border-transparent text-[#51736E] cursor-not-allowed flex items-center gap-1.5">
             Token
-            <span className="text-[10px] bg-[#E6F4F1] text-[#4A8C7E] px-1.5 py-0.5 rounded font-medium">
+            <span className="text-[10px] bg-[#E6F4F1] text-[#3F786C] px-1.5 py-0.5 rounded font-medium">
               soon
             </span>
           </span>

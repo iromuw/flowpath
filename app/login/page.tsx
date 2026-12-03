@@ -41,7 +41,7 @@ export default function LoginPage() {
           <Image src="/logo.svg" alt="Flowpath" width={40} height={40} style={{ height: '40px', width: 'auto' }} />
         </div>
         <h1 className="text-xl font-semibold text-[#1A2520] text-center mb-1">Sign in to Flowpath</h1>
-        <p className="text-sm text-[#4A8C7E] text-center mb-7">Track your job applications</p>
+        <p className="text-sm text-[#3F786C] text-center mb-7">Track your job applications</p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
@@ -51,14 +51,14 @@ export default function LoginPage() {
               type="email"
               required
               autoComplete="email"
-              className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
+              className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="block text-xs font-medium text-[#1A2520]">Password</label>
-              <Link href="/forgot-password" className="text-xs text-[#4A8C7E] hover:text-[#0FA878] hover:underline">
+              <Link href="/forgot-password" className="text-xs text-[#3F786C] hover:text-[#0B7D59] hover:underline">
                 Forgot password?
               </Link>
             </div>
@@ -67,18 +67,18 @@ export default function LoginPage() {
               type="password"
               required
               autoComplete="current-password"
-              className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
+              className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
             />
           </div>
 
           {error && (
-            <p className="text-xs text-red-500 text-center -mt-1">{error}</p>
+            <p className="text-xs text-[#C0392B] text-center -mt-1">{error}</p>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="mt-1 w-full py-2.5 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            className="mt-1 w-full py-2.5 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {loading ? 'Signing in…' : 'Sign in'}
           </button>

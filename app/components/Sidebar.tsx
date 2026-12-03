@@ -78,7 +78,7 @@ function NavItem({ href, active, title, Icon }: NavItemProps) {
       title={title}
       className={`w-9 h-9 lg:w-full lg:h-auto lg:px-3 lg:py-2 rounded-lg flex items-center justify-center lg:justify-start gap-2 transition-colors relative ${
         active
-          ? 'bg-[#132E27] text-white before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-5 before:w-0.5 before:bg-[#0FA878] before:rounded-r'
+          ? 'bg-[#132E27] text-white before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-5 before:w-0.5 before:bg-[#0B7D59] before:rounded-r'
           : 'text-white/70 hover:bg-[#132E27] hover:text-white'
       }`}
     >

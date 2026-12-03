@@ -67,7 +67,7 @@ export function BottomNav() {
               key={tab.href}
               href={tab.href}
               className={`flex-1 flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${
-                active ? 'text-[#0FA878]' : 'text-[#8AADA8]'
+                active ? 'text-[#0B7D59]' : 'text-[#51736E]'
               }`}
             >
               {tab.icon}

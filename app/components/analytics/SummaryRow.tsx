@@ -11,9 +11,9 @@ interface SummaryCardProps {
 function SummaryCard({ metric }: SummaryCardProps) {
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] px-4 py-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
-      <div className="text-xs text-[#4A8C7E] mb-2">{metric.label}</div>
+      <div className="text-xs text-[#3F786C] mb-2">{metric.label}</div>
       <div className="text-3xl font-bold text-[#1A2520] leading-none">{metric.value}</div>
-      <div className="text-xs text-[#4A8C7E] mt-2">{metric.sub}</div>
+      <div className="text-xs text-[#3F786C] mt-2">{metric.sub}</div>
     </div>
   )
 }

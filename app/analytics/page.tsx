@@ -32,10 +32,10 @@ export default function AnalyticsPage() {
       <div className="flex-1 overflow-y-auto p-5 space-y-4">
         {loading ? (
           <div className="flex items-center justify-center py-24">
-            <div className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#4A8C7E] rounded-full animate-spin" />
+            <div className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
           </div>
         ) : !stats ? (
-          <div className="flex items-center justify-center py-24 text-sm text-[#4A8C7E]">
+          <div className="flex items-center justify-center py-24 text-sm text-[#3F786C]">
             Failed to load analytics.
           </div>
         ) : (

@@ -20,7 +20,7 @@ const STATUS_BAR_COLORS: Record<ApplicationStatus, string> = {
   SECOND_ROUND: '#E0784A',
   FINAL_ROUND: '#D4A04A',
   OFFER: '#0FA878',
-  NO_REPLY: '#8AADA8',
+  NO_REPLY: '#51736E',
   WITHDRAWN: '#D6006E',
   UNSUCCESSFUL: '#D6006E',
   JOB_CLOSED: '#7B8FA3',
@@ -45,7 +45,7 @@ export function StatusBarChart({ byStatus }: StatusBarChartProps) {
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
       <div className="mb-4">
         <span className="text-sm font-medium text-[#1A2520]">Status breakdown</span>
-        <p className="text-xs text-[#4A8C7E] mt-0.5">Applications per status</p>
+        <p className="text-xs text-[#3F786C] mt-0.5">Applications per status</p>
       </div>
       <ResponsiveContainer width="100%" height={220}>
         <BarChart
@@ -57,7 +57,7 @@ export function StatusBarChart({ byStatus }: StatusBarChartProps) {
           <XAxis
             type="number"
             allowDecimals={false}
-            tick={{ fontSize: 11, fill: '#4A8C7E' }}
+            tick={{ fontSize: 11, fill: '#3F786C' }}
             tickLine={false}
             axisLine={false}
           />
@@ -65,7 +65,7 @@ export function StatusBarChart({ byStatus }: StatusBarChartProps) {
             type="category"
             dataKey="name"
             width={84}
-            tick={{ fontSize: 11, fill: '#4A8C7E' }}
+            tick={{ fontSize: 11, fill: '#3F786C' }}
             tickLine={false}
             axisLine={false}
           />

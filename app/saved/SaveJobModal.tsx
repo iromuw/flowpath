@@ -10,7 +10,7 @@ interface Props {
 }
 
 const inputCls =
-  'w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm text-[#1A2520] bg-[#E6F4F1] placeholder:text-[#8AADA8] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30'
+  'w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm text-[#1A2520] bg-[#E6F4F1] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30'
 
 export function SaveJobModal({ onClose, onCreated }: Props) {
   const [loading, setLoading] = useState(false)
@@ -53,7 +53,7 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
           <h2 className="text-base font-semibold text-[#1A2520]">Save a job</h2>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#E6F4F1] text-[#4A8C7E] transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#E6F4F1] text-[#3F786C] transition-colors"
           >
             <X size={14} />
           </button>
@@ -68,29 +68,29 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Job Title *</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Job Title *</label>
               <input name="job_title" required className={inputCls} placeholder="e.g. Software Engineer" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Company *</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Company *</label>
               <input name="company" required className={inputCls} placeholder="e.g. Atlassian" />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Location</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Location</label>
               <input name="location" className={inputCls} placeholder="e.g. Sydney, NSW" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Salary Range</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Salary Range</label>
               <input name="salary_range" className={inputCls} placeholder="e.g. $100k–$120k" />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Platform</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Platform</label>
               <select name="platform_id" className={inputCls} disabled={platformsLoading}>
                 <option value="">— none —</option>
                 {platforms.map((p) => (
@@ -99,7 +99,7 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Job Type *</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Job Type *</label>
               <select name="job_type" required className={inputCls}>
                 <option value="FULL_TIME">Full Time</option>
                 <option value="PART_TIME">Part Time</option>
@@ -108,7 +108,7 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Work Mode *</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Work Mode *</label>
               <select name="work_mode" required className={inputCls}>
                 <option value="HYBRID">Hybrid</option>
                 <option value="ONSITE">On-site</option>
@@ -119,17 +119,17 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Job URL</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Job URL</label>
               <input name="job_url" type="url" className={inputCls} placeholder="https://..." />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4A8C7E] mb-1">Company URL</label>
+              <label className="block text-xs font-medium text-[#3F786C] mb-1">Company URL</label>
               <input name="company_url" type="url" className={inputCls} placeholder="https://..." />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#4A8C7E] mb-1">
+            <label className="block text-xs font-medium text-[#3F786C] mb-1">
               Notes / why interested
             </label>
             <textarea
@@ -151,7 +151,7 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg transition-colors hover:bg-[#0D9068] disabled:opacity-50"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A] disabled:opacity-50"
             >
               {loading ? 'Saving...' : 'Save job'}
             </button>

@@ -50,7 +50,7 @@ export function AddApplicationModal({ onClose, onCreated }: Props) {
           <h2 className="text-lg font-semibold text-[#1A2520]">New Application</h2>
           <button
             onClick={onClose}
-            className="text-[#8AADA8] hover:text-[#4A8C7E] p-1 rounded-lg hover:bg-[#E6F4F1] transition-colors"
+            className="text-[#51736E] hover:text-[#3F786C] p-1 rounded-lg hover:bg-[#E6F4F1] transition-colors"
           >
             <X size={18} />
           </button>
@@ -152,7 +152,7 @@ export function AddApplicationModal({ onClose, onCreated }: Props) {
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60"
             >
               {loading ? 'Saving...' : 'Add Application'}
             </button>
@@ -164,4 +164,4 @@ export function AddApplicationModal({ onClose, onCreated }: Props) {
 }
 
 const inputCls =
-  'w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent'
+  'w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent'

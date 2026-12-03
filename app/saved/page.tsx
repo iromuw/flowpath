@@ -15,7 +15,7 @@ function SavedJobCard({ job }: { job: SavedJob }) {
       <div className="flex items-start justify-between gap-2 mb-1">
         <h3 className="text-sm font-medium text-[#1A2520] leading-snug">
           {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0FA878] hover:underline">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0B7D59] hover:underline">
               {job.job_title}
             </a>
           ) : (
@@ -23,18 +23,18 @@ function SavedJobCard({ job }: { job: SavedJob }) {
           )}
         </h3>
       </div>
-      <p className="text-xs text-[#4A8C7E]">
+      <p className="text-xs text-[#3F786C]">
         {job.company}
         {job.location ? ` · ${job.location}` : ''}
       </p>
       {job.salary_range && (
-        <p className="text-xs text-[#4A8C7E] mt-1">{job.salary_range}</p>
+        <p className="text-xs text-[#3F786C] mt-1">{job.salary_range}</p>
       )}
       {job.notes && (
-        <p className="text-xs text-[#4A8C7E] mt-2 line-clamp-2">{job.notes}</p>
+        <p className="text-xs text-[#3F786C] mt-2 line-clamp-2">{job.notes}</p>
       )}
       <div className="flex items-center justify-between gap-2 mt-3">
-        <p className="text-[10px] text-[#8AADA8]">
+        <p className="text-[10px] text-[#51736E]">
           Saved {new Date(job.created_at).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric' })}
           {job.platform ? ` · ${job.platform.name}` : ''}
         </p>
@@ -43,7 +43,7 @@ function SavedJobCard({ job }: { job: SavedJob }) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-medium text-[#0FA878] hover:text-[#0D9068] hover:underline whitespace-nowrap"
+            className="text-xs font-medium text-[#0B7D59] hover:text-[#09684A] hover:underline whitespace-nowrap"
           >
             Open job ↗
           </a>
@@ -81,7 +81,7 @@ export default function SavedJobsPage() {
         <span className="text-base font-medium text-[#1A2520]">Saved Jobs</span>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg transition-colors hover:bg-[#0D9068]"
+          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M7 2v10M2 7h10" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
@@ -94,7 +94,7 @@ export default function SavedJobsPage() {
       <div className="flex-1 overflow-y-auto p-5">
         {loading ? (
           <div className="flex items-center justify-center py-24">
-            <div className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#4A8C7E] rounded-full animate-spin" />
+            <div className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
           </div>
         ) : savedJobs.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
@@ -102,7 +102,7 @@ export default function SavedJobsPage() {
               <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                 <path
                   d="M5 3h12a1 1 0 0 1 1 1v15l-7-4-7 4V4a1 1 0 0 1 1-1z"
-                  stroke="#4A8C7E"
+                  stroke="#3F786C"
                   strokeWidth="1.5"
                   strokeLinejoin="round"
                 />
@@ -110,13 +110,13 @@ export default function SavedJobsPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-[#1A2520]">No saved jobs yet</p>
-              <p className="text-xs text-[#4A8C7E] mt-1">
+              <p className="text-xs text-[#3F786C] mt-1">
                 You&apos;ll be able to save jobs here before applying.
               </p>
             </div>
             <button
               onClick={() => setShowModal(true)}
-              className="mt-1 px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg transition-colors hover:bg-[#0D9068]"
+              className="mt-1 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
             >
               + Save job
             </button>

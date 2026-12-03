@@ -23,12 +23,12 @@ export function ConfirmDeleteModal({ title, subtitle, onConfirm, onCancel, loadi
 
         <h2 className="text-base font-semibold text-[#1A2520] text-center">Delete application?</h2>
 
-        <p className="mt-2 text-sm text-center text-[#4A8C7E]">
+        <p className="mt-2 text-sm text-center text-[#3F786C]">
           <span className="font-medium text-[#1A2520]">{title}</span>
           {subtitle && <><br />{subtitle}</>}
         </p>
 
-        <p className="mt-3 text-xs text-center text-[#8AADA8]">
+        <p className="mt-3 text-xs text-center text-[#51736E]">
           This action cannot be undone. All status history will also be deleted.
         </p>
 

@@ -30,13 +30,13 @@ export default function ForgotPasswordPage() {
         <h1 className="text-xl font-semibold text-[#1A2520] text-center mb-1">Reset your password</h1>
 
         {sent ? (
-          <p className="text-sm text-[#4A8C7E] text-center mt-4 mb-6">
+          <p className="text-sm text-[#3F786C] text-center mt-4 mb-6">
             If that email has an account, a reset link has been sent to the account owner&apos;s Telegram. It works
             for 30 minutes.
           </p>
         ) : (
           <>
-            <p className="text-sm text-[#4A8C7E] text-center mb-7">We&apos;ll send a reset link to Telegram</p>
+            <p className="text-sm text-[#3F786C] text-center mb-7">We&apos;ll send a reset link to Telegram</p>
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div>
                 <label htmlFor="email" className="block text-xs font-medium text-[#1A2520] mb-1.5">
@@ -48,13 +48,13 @@ export default function ForgotPasswordPage() {
                   type="email"
                   required
                   autoComplete="email"
-                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
+                  className="w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-1 w-full py-2.5 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-1 w-full py-2.5 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {loading ? 'Sending…' : 'Send reset link'}
               </button>
@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
         )}
 
         <p className="text-xs text-center mt-5">
-          <Link href="/login" className="text-[#4A8C7E] hover:text-[#0FA878] hover:underline">
+          <Link href="/login" className="text-[#3F786C] hover:text-[#0B7D59] hover:underline">
             Back to sign in
           </Link>
         </p>

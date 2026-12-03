@@ -17,7 +17,7 @@ import { StatusBadge } from './StatusBadge'
 import { ConfirmDeleteModal } from './ConfirmDeleteModal'
 
 const inputCls =
-  'w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent'
+  'w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent'
 
 interface EditForm {
   job_title: string
@@ -223,7 +223,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
             ) : app ? (
               <>
                 <h2 className="font-semibold text-[#1A2520] text-lg truncate">{app.job_title}</h2>
-                <p className="text-sm text-[#4A8C7E] mt-0.5">
+                <p className="text-sm text-[#3F786C] mt-0.5">
                   {app.company} · {app.location}
                 </p>
               </>
@@ -233,7 +233,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
             {app && !editing && (
               <button
                 onClick={() => setConfirmDelete(true)}
-                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#F5E8E8] text-[#8AADA8] hover:text-[#C0392B] transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#F5E8E8] text-[#51736E] hover:text-[#C0392B] transition-colors"
                 title="Delete application"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -248,7 +248,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
             )}
             <button
               onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#E6F4F1] text-[#4A8C7E] transition-colors"
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#E6F4F1] text-[#3F786C] transition-colors"
               title="Close"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -261,7 +261,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
         {/* Loading */}
         {loading && (
           <div className="flex-1 flex items-center justify-center">
-            <div className="w-6 h-6 border-2 border-[rgba(26,101,90,0.15)] border-t-[#4A8C7E] rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
           </div>
         )}
 
@@ -273,7 +273,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
               <h2 className="font-semibold text-[#1A2520] mb-4">Update Status</h2>
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">New Status</label>
+                  <label className="block text-xs font-medium text-[#3F786C] mb-1.5">New Status</label>
                   <select
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value as ApplicationStatus)}
@@ -285,19 +285,19 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Note (optional)</label>
+                  <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Note (optional)</label>
                   <textarea
                     value={statusNote}
                     onChange={(e) => setStatusNote(e.target.value)}
                     rows={3}
-                    className="w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm text-[#1A2520] bg-[#E6F4F1] placeholder:text-[#8AADA8] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 resize-none"
+                    className="w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm text-[#1A2520] bg-[#E6F4F1] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 resize-none"
                     placeholder="e.g. HR said they'd follow up next week"
                   />
                 </div>
                 <button
                   onClick={handleStatusUpdate}
                   disabled={updating || newStatus === app.current_status}
-                  className="w-full px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {updating ? 'Updating...' : 'Update'}
                 </button>
@@ -316,7 +316,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                   {!editing ? (
                     <button
                       onClick={enterEdit}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#4A8C7E] border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#3F786C] border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -328,14 +328,14 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                       <button
                         onClick={() => { setEditing(false); setEditForm(null) }}
                         disabled={saving}
-                        className="px-3 py-1.5 text-xs font-medium text-[#4A8C7E] border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
+                        className="px-3 py-1.5 text-xs font-medium text-[#3F786C] border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
                       >
                         Cancel
                       </button>
                       <button
                         onClick={handleSaveEdit}
                         disabled={saving}
-                        className="px-3 py-1.5 text-xs font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60"
+                        className="px-3 py-1.5 text-xs font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60"
                       >
                         {saving ? 'Saving...' : 'Save'}
                       </button>
@@ -347,27 +347,27 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Job Title</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Job Title</label>
                         <input value={editForm.job_title} onChange={field('job_title')} required className={inputCls} />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Company</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Company</label>
                         <input value={editForm.company} onChange={field('company')} required className={inputCls} />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Location</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Location</label>
                         <input value={editForm.location} onChange={field('location')} required className={inputCls} />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Date Applied</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Date Applied</label>
                         <input type="date" value={editForm.submitted_date} onChange={field('submitted_date')} required className={inputCls} />
                       </div>
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Platform</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Platform</label>
                         <select value={editForm.platform_id} onChange={field('platform_id')} className={inputCls}>
                           <option value="">— none —</option>
                           {platforms.map((p) => (
@@ -376,7 +376,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Job Type</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Job Type</label>
                         <select value={editForm.job_type} onChange={field('job_type')} className={inputCls}>
                           <option value="FULL_TIME">Full Time</option>
                           <option value="PART_TIME">Part Time</option>
@@ -385,7 +385,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Work Mode</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Work Mode</label>
                         <select value={editForm.work_mode} onChange={field('work_mode')} className={inputCls}>
                           <option value="HYBRID">Hybrid</option>
                           <option value="ONSITE">On-site</option>
@@ -395,20 +395,20 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Job URL</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Job URL</label>
                         <input type="url" value={editForm.job_url} onChange={field('job_url')} className={inputCls} placeholder="https://..." />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Company URL</label>
+                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Company URL</label>
                         <input type="url" value={editForm.company_url} onChange={field('company_url')} className={inputCls} placeholder="https://..." />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Salary Range</label>
+                      <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Salary Range</label>
                       <input value={editForm.salary_range} onChange={field('salary_range')} className={inputCls} placeholder="e.g. $100k–$120k" />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Notes</label>
+                      <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Notes</label>
                       <textarea value={editForm.notes} onChange={field('notes')} rows={3} className={inputCls} placeholder="Any notes about this role..." />
                     </div>
                   </div>
@@ -432,7 +432,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                         <Detail
                           label="Job URL"
                           value={
-                            <a href={app.job_url} target="_blank" rel="noopener noreferrer" className="text-[#0FA878] hover:underline truncate block max-w-xs">
+                            <a href={app.job_url} target="_blank" rel="noopener noreferrer" className="text-[#0B7D59] hover:underline truncate block max-w-xs">
                               View posting ↗
                             </a>
                           }
@@ -442,7 +442,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                         <Detail
                           label="Company URL"
                           value={
-                            <a href={app.company_url} target="_blank" rel="noopener noreferrer" className="text-[#0FA878] hover:underline truncate block max-w-xs">
+                            <a href={app.company_url} target="_blank" rel="noopener noreferrer" className="text-[#0B7D59] hover:underline truncate block max-w-xs">
                               Visit company ↗
                             </a>
                           }
@@ -451,7 +451,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                     </dl>
                     {app.notes && (
                       <div className="mt-4 pt-4 border-t border-[rgba(26,101,90,0.15)]">
-                        <p className="text-xs font-medium text-[#4A8C7E] uppercase tracking-wide mb-1">Notes</p>
+                        <p className="text-xs font-medium text-[#3F786C] uppercase tracking-wide mb-1">Notes</p>
                         <p className="text-sm text-[#1A2520] whitespace-pre-wrap">{app.notes}</p>
                       </div>
                     )}
@@ -468,8 +468,8 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                       <span
                         className={`absolute -left-3 flex h-6 w-6 items-center justify-center rounded-full ring-4 ring-white text-xs ${
                           i === app.status_history.length - 1
-                            ? 'bg-[#0FA878] text-white'
-                            : 'bg-[#E6F4F1] text-[#4A8C7E]'
+                            ? 'bg-[#0B7D59] text-white'
+                            : 'bg-[#E6F4F1] text-[#3F786C]'
                         }`}
                       >
                         {i + 1}
@@ -478,7 +478,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[entry.status]}`}>
                           {STATUS_LABELS[entry.status]}
                         </span>
-                        <time className="ml-2 text-xs text-[#4A8C7E]">
+                        <time className="ml-2 text-xs text-[#3F786C]">
                           {new Date(entry.changed_at).toLocaleString('en-AU', {
                             timeZone: 'Australia/Sydney',
                             day: 'numeric',
@@ -489,7 +489,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                           })}
                         </time>
                         {entry.note && (
-                          <p className="mt-1 text-sm text-[#4A8C7E] italic">{entry.note}</p>
+                          <p className="mt-1 text-sm text-[#3F786C] italic">{entry.note}</p>
                         )}
                       </div>
                     </li>
@@ -517,7 +517,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
 function Detail({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium text-[#4A8C7E] uppercase tracking-wide">{label}</dt>
+      <dt className="text-xs font-medium text-[#3F786C] uppercase tracking-wide">{label}</dt>
       <dd className="mt-0.5 text-[#1A2520]">{value}</dd>
     </div>
   )
