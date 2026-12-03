@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { useDialog } from '@/app/hooks/useDialog'
 import { usePlatforms } from '@/app/hooks/usePlatforms'
 import { X } from 'lucide-react'
 
@@ -16,6 +17,8 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const { active: platforms, loading: platformsLoading } = usePlatforms()
+  const uid = useId()
+  const dialogRef = useDialog<HTMLDivElement>(true, onClose)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -47,13 +50,22 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${uid}-title`}
+        tabIndex={-1}
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[rgba(26,101,90,0.15)]">
-          <h2 className="text-base font-semibold text-[#1A2520]">Save a job</h2>
+          <h2 id={`${uid}-title`} className="text-base font-semibold text-[#1A2520]">Save a job</h2>
           <button
+            type="button"
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#E6F4F1] text-[#3F786C] transition-colors"
+            aria-label="Close"
           >
             <X size={14} />
           </button>
@@ -61,37 +73,37 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
 
         <form onSubmit={handleSubmit} className="px-6 py-4 space-y-4">
           {error && (
-            <p className="text-sm text-[#C0392B] bg-[#F5E8E8] border border-[rgba(192,57,43,0.2)] rounded-lg px-3 py-2">
+            <p role="alert" className="text-sm text-[#C0392B] bg-[#F5E8E8] border border-[rgba(192,57,43,0.2)] rounded-lg px-3 py-2">
               {error}
             </p>
           )}
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Job Title *</label>
-              <input name="job_title" required className={inputCls} placeholder="e.g. Software Engineer" />
+              <label htmlFor={`${uid}-job-title`} className="block text-xs font-medium text-[#3F786C] mb-1">Job Title *</label>
+              <input data-autofocus id={`${uid}-job-title`} name="job_title" required className={inputCls} placeholder="e.g. Software Engineer" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Company *</label>
-              <input name="company" required className={inputCls} placeholder="e.g. Atlassian" />
+              <label htmlFor={`${uid}-company`} className="block text-xs font-medium text-[#3F786C] mb-1">Company *</label>
+              <input id={`${uid}-company`} name="company" required className={inputCls} placeholder="e.g. Atlassian" />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Location</label>
-              <input name="location" className={inputCls} placeholder="e.g. Sydney, NSW" />
+              <label htmlFor={`${uid}-location`} className="block text-xs font-medium text-[#3F786C] mb-1">Location</label>
+              <input id={`${uid}-location`} name="location" className={inputCls} placeholder="e.g. Sydney, NSW" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Salary Range</label>
-              <input name="salary_range" className={inputCls} placeholder="e.g. $100k–$120k" />
+              <label htmlFor={`${uid}-salary-range`} className="block text-xs font-medium text-[#3F786C] mb-1">Salary Range</label>
+              <input id={`${uid}-salary-range`} name="salary_range" className={inputCls} placeholder="e.g. $100k–$120k" />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Platform</label>
-              <select name="platform_id" className={inputCls} disabled={platformsLoading}>
+              <label htmlFor={`${uid}-platform`} className="block text-xs font-medium text-[#3F786C] mb-1">Platform</label>
+              <select id={`${uid}-platform`} name="platform_id" className={inputCls} disabled={platformsLoading}>
                 <option value="">— none —</option>
                 {platforms.map((p) => (
                   <option key={p.id} value={p.id}>{p.name}</option>
@@ -99,8 +111,8 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Job Type *</label>
-              <select name="job_type" required className={inputCls}>
+              <label htmlFor={`${uid}-job-type`} className="block text-xs font-medium text-[#3F786C] mb-1">Job Type *</label>
+              <select id={`${uid}-job-type`} name="job_type" required className={inputCls}>
                 <option value="FULL_TIME">Full Time</option>
                 <option value="PART_TIME">Part Time</option>
                 <option value="CONTRACT">Contract</option>
@@ -108,8 +120,8 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Work Mode *</label>
-              <select name="work_mode" required className={inputCls}>
+              <label htmlFor={`${uid}-work-mode`} className="block text-xs font-medium text-[#3F786C] mb-1">Work Mode *</label>
+              <select id={`${uid}-work-mode`} name="work_mode" required className={inputCls}>
                 <option value="HYBRID">Hybrid</option>
                 <option value="ONSITE">On-site</option>
                 <option value="REMOTE">Remote</option>
@@ -119,20 +131,21 @@ export function SaveJobModal({ onClose, onCreated }: Props) {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Job URL</label>
-              <input name="job_url" type="url" className={inputCls} placeholder="https://..." />
+              <label htmlFor={`${uid}-job-url`} className="block text-xs font-medium text-[#3F786C] mb-1">Job URL</label>
+              <input id={`${uid}-job-url`} name="job_url" type="url" className={inputCls} placeholder="https://..." />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#3F786C] mb-1">Company URL</label>
-              <input name="company_url" type="url" className={inputCls} placeholder="https://..." />
+              <label htmlFor={`${uid}-company-url`} className="block text-xs font-medium text-[#3F786C] mb-1">Company URL</label>
+              <input id={`${uid}-company-url`} name="company_url" type="url" className={inputCls} placeholder="https://..." />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#3F786C] mb-1">
+            <label htmlFor={`${uid}-notes-why-interested`} className="block text-xs font-medium text-[#3F786C] mb-1">
               Notes / why interested
             </label>
             <textarea
+              id={`${uid}-notes-why-interested`}
               name="notes"
               rows={3}
               className={inputCls}

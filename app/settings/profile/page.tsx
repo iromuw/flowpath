@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { useSession } from 'next-auth/react'
 
 export default function ProfilePage() {
@@ -10,6 +10,7 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  const uid = useId()
 
   useEffect(() => {
     if (session?.user) {
@@ -54,8 +55,9 @@ export default function ProfilePage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Name</label>
+            <label htmlFor={`${uid}-name`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Name</label>
             <input
+              id={`${uid}-name`}
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -65,8 +67,9 @@ export default function ProfilePage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Email</label>
+            <label htmlFor={`${uid}-email`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Email</label>
             <input
+              id={`${uid}-email`}
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -77,10 +80,10 @@ export default function ProfilePage() {
           </div>
 
           {error && (
-            <p className="text-xs text-[#C0392B] bg-[#F5E8E8] px-3 py-2 rounded-lg">{error}</p>
+            <p role="alert" className="text-xs text-[#C0392B] bg-[#F5E8E8] px-3 py-2 rounded-lg">{error}</p>
           )}
           {success && (
-            <p className="text-xs text-[#0A7A56] bg-[#E6F4F1] px-3 py-2 rounded-lg">Saved</p>
+            <p role="status" className="text-xs text-[#0A7A56] bg-[#E6F4F1] px-3 py-2 rounded-lg">Saved</p>
           )}
 
           <button
@@ -89,7 +92,7 @@ export default function ProfilePage() {
             className="px-5 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {saving && (
-              <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+              <span aria-hidden="true" className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
             )}
             Save
           </button>

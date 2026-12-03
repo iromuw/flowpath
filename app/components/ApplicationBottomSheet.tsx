@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useId } from 'react'
 import {
   Application,
   ApplicationStatus,
@@ -13,6 +13,7 @@ import {
   ALL_STATUSES,
 } from '@/lib/types'
 import { usePlatforms } from '@/app/hooks/usePlatforms'
+import { useDialog } from '@/app/hooks/useDialog'
 import { StatusBadge } from './StatusBadge'
 import { ConfirmDeleteModal } from './ConfirmDeleteModal'
 
@@ -54,6 +55,8 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
   const { active: platforms } = usePlatforms()
 
   const isOpen = !!applicationId
+  const uid = useId()
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, onClose)
 
   useEffect(() => {
     if (!applicationId) {
@@ -96,15 +99,6 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
       document.body.style.overflow = ''
     }
   }, [applicationId])
-
-  // Escape key to close
-  useEffect(() => {
-    function handleKey(e: KeyboardEvent) {
-      if (e.key === 'Escape' && isOpen) onClose()
-    }
-    document.addEventListener('keydown', handleKey)
-    return () => document.removeEventListener('keydown', handleKey)
-  }, [isOpen, onClose])
 
   function enterEdit() {
     if (!app) return
@@ -200,6 +194,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
     <>
       {/* Backdrop */}
       <div
+        role="presentation"
         className={`fixed inset-0 z-40 bg-black/30 transition-opacity duration-300 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
@@ -208,12 +203,19 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
 
       {/* Bottom sheet */}
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={app ? `${uid}-title` : undefined}
+        aria-label={app ? undefined : 'Application details'}
+        inert={!isOpen}
+        tabIndex={-1}
         className={`fixed inset-x-0 bottom-0 z-50 h-[95vh] bg-white shadow-2xl flex flex-col rounded-t-2xl transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
         {/* Drag handle */}
-        <div className="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 mb-1 flex-shrink-0" />
+        <div aria-hidden="true" className="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 mb-1 flex-shrink-0" />
 
         {/* Header */}
         <div className="flex items-start justify-between px-6 py-4 border-b border-[rgba(26,101,90,0.15)] flex-shrink-0">
@@ -222,7 +224,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
               <div className="h-5 w-48 bg-[#E6F4F1] rounded animate-pulse" />
             ) : app ? (
               <>
-                <h2 className="font-semibold text-[#1A2520] text-lg truncate">{app.job_title}</h2>
+                <h2 id={`${uid}-title`} className="font-semibold text-[#1A2520] text-lg truncate">{app.job_title}</h2>
                 <p className="text-sm text-[#3F786C] mt-0.5">
                   {app.company} · {app.location}
                 </p>
@@ -233,10 +235,12 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
             {app && !editing && (
               <button
                 onClick={() => setConfirmDelete(true)}
+                type="button"
+                aria-label="Delete application"
                 className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#F5E8E8] text-[#51736E] hover:text-[#C0392B] transition-colors"
                 title="Delete application"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -248,10 +252,12 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
             )}
             <button
               onClick={onClose}
+              type="button"
+              aria-label="Close"
               className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#E6F4F1] text-[#3F786C] transition-colors"
               title="Close"
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </button>
@@ -261,7 +267,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
         {/* Loading */}
         {loading && (
           <div className="flex-1 flex items-center justify-center">
-            <div className="w-6 h-6 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
+            <div role="status" aria-label="Loading" className="w-6 h-6 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
           </div>
         )}
 
@@ -273,8 +279,9 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
               <h2 className="font-semibold text-[#1A2520] mb-4">Update Status</h2>
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#3F786C] mb-1.5">New Status</label>
+                  <label htmlFor={`${uid}-new-status`} className="block text-xs font-medium text-[#3F786C] mb-1.5">New Status</label>
                   <select
+                    id={`${uid}-new-status`}
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value as ApplicationStatus)}
                     className="w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm text-[#1A2520] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30"
@@ -285,8 +292,9 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Note (optional)</label>
+                  <label htmlFor={`${uid}-note-optional`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Note (optional)</label>
                   <textarea
+                    id={`${uid}-note-optional`}
                     value={statusNote}
                     onChange={(e) => setStatusNote(e.target.value)}
                     rows={3}
@@ -318,7 +326,7 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                       onClick={enterEdit}
                       className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#3F786C] border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
                     >
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                       </svg>
                       Edit Details
@@ -347,28 +355,28 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Job Title</label>
-                        <input value={editForm.job_title} onChange={field('job_title')} required className={inputCls} />
+                        <label htmlFor={`${uid}-job-title`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Job Title</label>
+                        <input id={`${uid}-job-title`} value={editForm.job_title} onChange={field('job_title')} required className={inputCls} />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Company</label>
-                        <input value={editForm.company} onChange={field('company')} required className={inputCls} />
+                        <label htmlFor={`${uid}-company`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Company</label>
+                        <input id={`${uid}-company`} value={editForm.company} onChange={field('company')} required className={inputCls} />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Location</label>
-                        <input value={editForm.location} onChange={field('location')} required className={inputCls} />
+                        <label htmlFor={`${uid}-location`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Location</label>
+                        <input id={`${uid}-location`} value={editForm.location} onChange={field('location')} required className={inputCls} />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Date Applied</label>
-                        <input type="date" value={editForm.submitted_date} onChange={field('submitted_date')} required className={inputCls} />
+                        <label htmlFor={`${uid}-date-applied`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Date Applied</label>
+                        <input id={`${uid}-date-applied`} type="date" value={editForm.submitted_date} onChange={field('submitted_date')} required className={inputCls} />
                       </div>
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Platform</label>
-                        <select value={editForm.platform_id} onChange={field('platform_id')} className={inputCls}>
+                        <label htmlFor={`${uid}-platform`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Platform</label>
+                        <select id={`${uid}-platform`} value={editForm.platform_id} onChange={field('platform_id')} className={inputCls}>
                           <option value="">— none —</option>
                           {platforms.map((p) => (
                             <option key={p.id} value={p.id}>{p.name}</option>
@@ -376,8 +384,8 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Job Type</label>
-                        <select value={editForm.job_type} onChange={field('job_type')} className={inputCls}>
+                        <label htmlFor={`${uid}-job-type`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Job Type</label>
+                        <select id={`${uid}-job-type`} value={editForm.job_type} onChange={field('job_type')} className={inputCls}>
                           <option value="FULL_TIME">Full Time</option>
                           <option value="PART_TIME">Part Time</option>
                           <option value="CONTRACT">Contract</option>
@@ -385,8 +393,8 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Work Mode</label>
-                        <select value={editForm.work_mode} onChange={field('work_mode')} className={inputCls}>
+                        <label htmlFor={`${uid}-work-mode`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Work Mode</label>
+                        <select id={`${uid}-work-mode`} value={editForm.work_mode} onChange={field('work_mode')} className={inputCls}>
                           <option value="HYBRID">Hybrid</option>
                           <option value="ONSITE">On-site</option>
                           <option value="REMOTE">Remote</option>
@@ -395,21 +403,21 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Job URL</label>
-                        <input type="url" value={editForm.job_url} onChange={field('job_url')} className={inputCls} placeholder="https://..." />
+                        <label htmlFor={`${uid}-job-url`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Job URL</label>
+                        <input id={`${uid}-job-url`} type="url" value={editForm.job_url} onChange={field('job_url')} className={inputCls} placeholder="https://..." />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Company URL</label>
-                        <input type="url" value={editForm.company_url} onChange={field('company_url')} className={inputCls} placeholder="https://..." />
+                        <label htmlFor={`${uid}-company-url`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Company URL</label>
+                        <input id={`${uid}-company-url`} type="url" value={editForm.company_url} onChange={field('company_url')} className={inputCls} placeholder="https://..." />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Salary Range</label>
-                      <input value={editForm.salary_range} onChange={field('salary_range')} className={inputCls} placeholder="e.g. $100k–$120k" />
+                      <label htmlFor={`${uid}-salary-range`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Salary Range</label>
+                      <input id={`${uid}-salary-range`} value={editForm.salary_range} onChange={field('salary_range')} className={inputCls} placeholder="e.g. $100k–$120k" />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#3F786C] mb-1.5">Notes</label>
-                      <textarea value={editForm.notes} onChange={field('notes')} rows={3} className={inputCls} placeholder="Any notes about this role..." />
+                      <label htmlFor={`${uid}-notes`} className="block text-xs font-medium text-[#3F786C] mb-1.5">Notes</label>
+                      <textarea id={`${uid}-notes`} value={editForm.notes} onChange={field('notes')} rows={3} className={inputCls} placeholder="Any notes about this role..." />
                     </div>
                   </div>
                 ) : (
