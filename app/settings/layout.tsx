@@ -16,18 +16,19 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
     <PageShell>
       {/* Topbar */}
       <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 py-3.5 flex-shrink-0">
-        <span className="text-base font-medium text-[#1A2520]">Settings</span>
+        <h1 className="text-base font-medium text-[#1A2520]">Settings</h1>
       </div>
 
       {/* Tabs */}
       <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 flex-shrink-0">
-        <div className="flex gap-1">
+        <nav aria-label="Settings" className="flex gap-1">
           {TABS.map((tab) => {
             const active = pathname === tab.href
             return (
               <Link
                 key={tab.href}
                 href={tab.href}
+                aria-current={active ? 'page' : undefined}
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                   active
                     ? 'border-[#0FA878] text-[#0B7D59]'
@@ -45,7 +46,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
               soon
             </span>
           </span>
-        </div>
+        </nav>
       </div>
 
       {/* Content */}

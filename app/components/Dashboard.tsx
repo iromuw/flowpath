@@ -125,15 +125,17 @@ export function Dashboard() {
     <div className="flex h-screen overflow-hidden bg-[#F5F2EE]">
       <Sidebar />
 
-      <div className="flex-1 flex flex-col overflow-hidden pb-16 md:pb-0">
+      <main id="main-content" className="flex-1 flex flex-col overflow-hidden pb-16 md:pb-0">
         {/* Topbar */}
         <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 py-3.5 flex items-center justify-between flex-shrink-0">
-          <span className="text-base font-medium text-[#1A2520]">{getGreeting()} 👋</span>
+          <h1 className="text-base font-medium text-[#1A2520]">
+            {getGreeting()} <span aria-hidden="true">👋</span>
+          </h1>
           <button
             onClick={() => setShowModal(true)}
             className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M7 2v10M2 7h10" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
             Log application
@@ -144,7 +146,7 @@ export function Dashboard() {
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {loading ? (
             <div className="flex items-center justify-center py-24">
-              <div className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
+              <div role="status" aria-label="Loading" className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
             </div>
           ) : (
             <>
@@ -209,7 +211,7 @@ export function Dashboard() {
                 {/* Donut chart card */}
                 <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
                   <div className="mb-3">
-                    <span className="text-sm font-medium text-[#1A2520]">Application status</span>
+                    <h2 className="text-sm font-medium text-[#1A2520]">Application status</h2>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center gap-2">
                     <DonutChart segments={donutSegments} total={stats?.total ?? 0} />
@@ -219,10 +221,12 @@ export function Dashboard() {
                         .map((seg) => (
                           <div key={seg.label} className="flex items-center gap-2 text-xs text-[#3F786C]">
                             <span
+                              aria-hidden="true"
                               className="w-2 h-2 rounded-full flex-shrink-0"
                               style={{ background: seg.color }}
                             />
                             {seg.label}
+                            <span className="font-medium text-[#1A2520]">{seg.value}</span>
                           </div>
                         ))}
                     </div>
@@ -232,7 +236,7 @@ export function Dashboard() {
                 {/* Platform card */}
                 <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm font-medium text-[#1A2520]">By platform</span>
+                    <h2 className="text-sm font-medium text-[#1A2520]">By platform</h2>
                     <span className="text-xs text-[#3F786C]">
                       {platformEntries.length} platform{platformEntries.length !== 1 ? 's' : ''}
                     </span>
@@ -265,7 +269,7 @@ export function Dashboard() {
             </>
           )}
         </div>
-      </div>
+      </main>
 
       {/* Add application modal */}
       {showModal && (
