@@ -10,7 +10,7 @@ export function PlatformBar({ label, count, max, colorClass }: PlatformBarProps)
 
   return (
     <div>
-      <div className="flex justify-between text-xs text-[#4A8C7E] mb-1.5">
+      <div className="flex justify-between text-xs text-[#3F786C] mb-1.5">
         <span>{label}</span>
         <span className="font-medium text-[#1A2520]">{count}</span>
       </div>

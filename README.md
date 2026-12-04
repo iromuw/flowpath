@@ -44,9 +44,11 @@ Flowpath is organized around three activities that make a job search actually wo
 
 **Analytics** — turn your search history into insight. See application volume over time, stage conversion rates, response rates by channel, and where you're spending effort vs. getting results.
 
-**Calendar** — interviews, follow-ups, and self-imposed deadlines in a unified view. Never miss a window because it was buried in a different tab.
-
 **Saved Jobs** — capture opportunities before you apply. Research, compare, and decide with full context intact — not just a URL you'll forget about.
+
+### Planned
+
+**Calendar** — interviews, follow-ups, and self-imposed deadlines in a unified view. Never miss a window because it was buried in a different tab. The page exists as a placeholder; the calendar itself is not built yet.
 
 ---
 
@@ -77,7 +79,11 @@ The name carries two meanings: Flow (the psychological state of focused, effortl
 | Framework | Next.js 16 + React 19 |
 | Styling | Tailwind CSS v4 |
 | Database | PostgreSQL via Prisma ORM |
+| Auth | NextAuth (credentials provider) |
 | Charts | Recharts |
+| Scheduled jobs | Vercel Cron (no-reply auto-marking, database keep-alive) |
+| Testing | Vitest, React Testing Library, axe (vitest-axe) |
+| CI | GitHub Actions: lint, typecheck, tests, build |
 | Deployment | Vercel |
 
 ---
@@ -95,7 +101,7 @@ The name carries two meanings: Flow (the psychological state of focused, effortl
 ## Getting Started
 
 ```bash
-git clone https://github.com/your-username/flowpath.git
+git clone https://github.com/iromuw/flowpath.git
 cd flowpath
 npm install
 cp .env.example .env.local
@@ -104,3 +110,34 @@ npm run dev
 ```
 
 Then open [http://localhost:3000](http://localhost:3000).
+
+---
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in values. Names and purpose only:
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string used by Prisma |
+| `NEXTAUTH_SECRET` | Signs NextAuth sessions and password-reset tokens |
+| `NEXTAUTH_URL` | Public base URL of the app (used by NextAuth and in reset links) |
+| `CRON_SECRET` | Bearer token that Vercel Cron sends to `/api/cron/*` |
+| `JOB_RADAR_SECRET` | Bearer token for the job-radar ingest API (`/api/ingest/saved-jobs`) |
+| `JOB_RADAR_USER_EMAIL` | Account that ingested jobs are saved to |
+| `PASSWORD_RESET_TELEGRAM_BOT_TOKEN` | Telegram bot that delivers password-reset links |
+| `PASSWORD_RESET_TELEGRAM_CHAT_ID` | Telegram chat that receives the reset links |
+| `TARGET_USER_EMAIL` | Only for `npm run import:csv`: account the CSV is imported into |
+
+---
+
+## Running Tests
+
+```bash
+npm test            # run the suite once (Vitest)
+npm run test:watch  # re-run on file changes
+npm run lint        # ESLint, including the jsx-a11y recommended rules
+npm run typecheck   # generate Next route types, then tsc --noEmit
+```
+
+Tests need no database or network: Prisma is mocked in the API route tests, and component tests run in jsdom with React Testing Library. Dialog and navigation tests also run axe accessibility checks. CI runs lint, typecheck, tests and a production build on every pull request.

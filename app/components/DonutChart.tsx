@@ -46,8 +46,15 @@ export function DonutChart({ segments, total }: DonutChartProps) {
       }
     })
 
+  const summary =
+    `${total} applications` +
+    segments
+      .filter((s) => s.value > 0)
+      .map((s, i) => `${i ? ', ' : ': '}${s.label} ${s.value}`)
+      .join('')
+
   return (
-    <svg viewBox="0 0 260 260" width="196" height="196" className="flex-shrink-0">
+    <svg role="img" aria-label={summary} viewBox="0 0 260 260" width="196" height="196" className="flex-shrink-0">
       {/* Track ring */}
       <circle cx={cx} cy={cy} r={r} fill="none" stroke="#F0F5F4" strokeWidth={strokeW} />
 
@@ -83,7 +90,7 @@ export function DonutChart({ segments, total }: DonutChartProps) {
               dominantBaseline="central"
               fontSize="13"
               fontWeight="700"
-              fill={seg.color}
+              fill="#1A2520"
             >
               {seg.value}
             </text>

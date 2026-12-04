@@ -112,12 +112,12 @@ function ApplicationsContent() {
     <PageShell>
       {/* Topbar */}
       <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 py-3.5 flex items-center justify-between flex-shrink-0">
-        <span className="text-base font-medium text-[#1A2520]">All Applications</span>
+        <h1 className="text-base font-medium text-[#1A2520]">All Applications</h1>
         <button
           onClick={() => setShowModal(true)}
-          className="hidden md:flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg transition-colors hover:bg-[#0D9068]"
+          className="hidden md:flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
         >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M7 2v10M2 7h10" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
           Log application
@@ -128,7 +128,7 @@ function ApplicationsContent() {
       <div className="flex-1 overflow-y-auto p-5">
         {loading ? (
           <div className="flex items-center justify-center py-24">
-            <div className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#4A8C7E] rounded-full animate-spin" />
+            <div role="status" aria-label="Loading" className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
           </div>
         ) : (
           <ApplicationTable
@@ -158,10 +158,10 @@ function ApplicationsContent() {
       {/* Mobile FAB */}
       <button
         onClick={() => setShowModal(true)}
-        className="fixed bottom-20 right-4 z-50 md:hidden w-14 h-14 rounded-full bg-[#0FA878] text-white shadow-lg flex items-center justify-center hover:bg-[#0D9068] transition-colors"
+        className="fixed bottom-20 right-4 z-50 md:hidden w-14 h-14 rounded-full bg-[#0B7D59] text-white shadow-lg flex items-center justify-center hover:bg-[#09684A] transition-colors"
         aria-label="Log application"
       >
-        <svg width="20" height="20" viewBox="0 0 14 14" fill="none">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 14 14" fill="none">
           <path d="M7 2v10M2 7h10" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </button>
