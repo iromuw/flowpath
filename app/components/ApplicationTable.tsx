@@ -121,7 +121,7 @@ export function ApplicationTable({
   const platformColClass = showAll ? 'hidden lg:table-cell' : 'hidden md:table-cell'
 
   const inputClass =
-    'w-full px-3 py-2 text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] transition-colors'
+    'w-full px-3 py-2 text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-[#E6F4F1] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors'
 
   const filterPills = FILTERS.map((f) => (
     <button
@@ -166,7 +166,7 @@ export function ApplicationTable({
                 placeholder="Search job title, company…"
                 value={search}
                 onChange={(e) => onSearchChange?.(e.target.value)}
-                className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder-[#51736E] bg-white focus:outline-none focus:border-[#0FA878] transition-colors"
+                className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder:text-[#51736E] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
               />
             </div>
             <button
@@ -207,7 +207,7 @@ export function ApplicationTable({
                   placeholder="Search by job title, company or location…"
                   value={search}
                   onChange={(e) => onSearchChange?.(e.target.value)}
-                  className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder-[#51736E] bg-white focus:outline-none focus:border-[#0FA878] transition-colors"
+                  className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder:text-[#51736E] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
                 />
               </div>
 

@@ -7,6 +7,7 @@ import { PageShell } from '@/app/components/PageShell'
 const TABS = [
   { href: '/settings/profile', label: 'Profile' },
   { href: '/settings/platforms', label: 'Job Platforms' },
+  { href: '/settings/campaigns', label: 'Campaigns' },
 ]
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
@@ -19,8 +20,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
         <h1 className="text-base font-medium text-[#1A2520]">Settings</h1>
       </div>
 
-      {/* Tabs */}
-      <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 flex-shrink-0">
+      {/* Tabs — below lg only; the expanded sidebar shows the settings sub-nav instead */}
+      <div className="lg:hidden bg-white border-b border-[rgba(26,101,90,0.15)] px-6 flex-shrink-0 overflow-x-auto">
         <nav aria-label="Settings" className="flex gap-1">
           {TABS.map((tab) => {
             const active = pathname === tab.href

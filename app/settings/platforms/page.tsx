@@ -100,7 +100,7 @@ export default function PlatformsPage() {
   }
 
   return (
-    <div className="max-w-lg space-y-4">
+    <div className="space-y-4">
       {/* Add platform */}
       <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-6">
         <h2 className="text-sm font-semibold text-[#1A2520] mb-4">Add platform</h2>
@@ -116,7 +116,7 @@ export default function PlatformsPage() {
               setAddError(null)
             }}
             placeholder="e.g. LinkedIn, Indeed"
-            className="flex-1 px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder-[#51736E] focus:outline-none focus:border-[#0FA878] transition-colors"
+            className="flex-1 px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.15)] bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
           />
           <button
             type="submit"

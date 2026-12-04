@@ -343,9 +343,12 @@ export function ApplicationBottomSheet({ applicationId, onClose, onStatusUpdated
                       <button
                         onClick={handleSaveEdit}
                         disabled={saving}
-                        className="px-3 py-1.5 text-xs font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60"
+                        className="px-3 py-1.5 text-xs font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 flex items-center gap-1.5"
                       >
-                        {saving ? 'Saving...' : 'Save'}
+                        {saving && (
+                          <span aria-hidden="true" className="w-3 h-3 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                        )}
+                        {saving ? 'Saving…' : 'Save'}
                       </button>
                     </div>
                   )}

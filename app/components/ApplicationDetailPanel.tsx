@@ -533,9 +533,12 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
               <button
                 onClick={handleStatusUpdate}
                 disabled={updating || newStatus === app.current_status}
-                className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-40"
+                className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-40 flex items-center gap-1.5"
               >
-                {updating ? '...' : 'Save'}
+                {updating && (
+                  <span aria-hidden="true" className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                )}
+                Save
               </button>
             </div>
           </div>
@@ -554,9 +557,12 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
             <button
               onClick={handleSave}
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 flex items-center gap-1.5"
             >
-              {saving ? 'Saving...' : 'Save changes'}
+              {saving && (
+                <span aria-hidden="true" className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+              )}
+              {saving ? 'Saving…' : 'Save changes'}
             </button>
           </div>
         )}

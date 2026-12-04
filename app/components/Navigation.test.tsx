@@ -6,6 +6,8 @@ import { axe } from 'vitest-axe'
 const nav = vi.hoisted(() => ({ pathname: '/' }))
 vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }))
 vi.mock('next-auth/react', () => ({ signOut: vi.fn() }))
+// CampaignSelector needs CampaignProvider + router; it has nothing to do with nav landmarks.
+vi.mock('./CampaignSelector', () => ({ CampaignSelector: () => null }))
 
 import { signOut } from 'next-auth/react'
 import { Sidebar } from './Sidebar'

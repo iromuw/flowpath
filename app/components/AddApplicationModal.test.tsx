@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'vitest-axe'
+vi.mock('@/app/contexts/CampaignContext', () => ({ useCampaign: () => ({ activeCampaign: { id: 'c1' } }) }))
+
 import { AddApplicationModal } from './AddApplicationModal'
 
 const PLATFORMS = [
@@ -81,6 +83,7 @@ describe('AddApplicationModal', () => {
       platform_id: 'p1',
       job_type: 'FULL_TIME',
       work_mode: 'REMOTE',
+      campaign_id: 'c1',
     })
   })
 

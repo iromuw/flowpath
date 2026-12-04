@@ -56,3 +56,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Tailwind v4 resets buttons to cursor: default; restore the pointer everywhere instead of per-button classes. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
