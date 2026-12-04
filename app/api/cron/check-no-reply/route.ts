@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { isCronAuthorized } from '@/lib/cron-auth'
 import { ApplicationStatus } from '@/lib/types'
 
 const NO_REPLY_STATUSES: ApplicationStatus[] = ['SUBMITTED']
@@ -15,8 +16,7 @@ const UNSUCCESSFUL_STATUSES: ApplicationStatus[] = [
 const NO_REPLY_THRESHOLD_DAYS = 30
 
 export async function GET(request: NextRequest) {
-  const authHeader = request.headers.get('authorization')
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronAuthorized(request)) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

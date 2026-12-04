@@ -5,7 +5,6 @@ dotenv.config({ path: path.resolve(__dirname, '..', '.env') })
 dotenv.config({ path: path.resolve(__dirname, '..', '.env.local') })
 
 import { hash } from 'bcryptjs'
-import { prisma } from '../lib/prisma'
 import type { ApplicationStatus, JobType, WorkMode } from '../lib/types'
 
 const DEMO_EMAIL = 'demo@flowpath.app'
@@ -140,7 +139,23 @@ const applications: Array<{
   },
 ]
 
+// The demo password is public (it's in this file), so never create this account on a deployed database.
+function assertLocalDatabase() {
+  const url = process.env.DATABASE_URL
+  if (!url) throw new Error('DATABASE_URL is not set')
+  const host = new URL(url).hostname
+  if (!['localhost', '127.0.0.1', '::1'].includes(host)) {
+    throw new Error(
+      `Refusing to seed: DATABASE_URL points to ${host}, not a local database. ` +
+        `The demo login (${DEMO_EMAIL} / ${DEMO_PASSWORD}) is public, so it must not exist on production.`,
+    )
+  }
+}
+
 async function main() {
+  assertLocalDatabase()
+  // Dynamic import: static imports are hoisted and would build the Prisma client before dotenv runs.
+  const { prisma } = await import('../lib/prisma')
   console.log('Seeding demo account…\n')
 
   const passwordHash = await hash(DEMO_PASSWORD, 12)

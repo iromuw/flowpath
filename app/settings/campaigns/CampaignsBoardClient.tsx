@@ -103,7 +103,7 @@ function KebabMenu({
         onClick={(e) => { e.stopPropagation(); setOpen((v) => !v) }}
         onPointerDown={(e) => e.stopPropagation()}
         title="More options"
-        className="w-6 h-6 flex items-center justify-center rounded text-[#8AADA8] hover:text-[#1A2520] hover:bg-[#F1F3F4] transition-colors cursor-pointer"
+        className="w-6 h-6 flex items-center justify-center rounded text-[#51736E] hover:text-[#1A2520] hover:bg-[#F1F3F4] transition-colors cursor-pointer"
       >
         <MoreVertical size={14} />
       </button>
@@ -114,7 +114,7 @@ function KebabMenu({
             onPointerDown={(e) => e.stopPropagation()}
             className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-[#1A2520] hover:bg-[#F1F3F4] transition-colors cursor-pointer"
           >
-            <Pencil size={12} className="text-[#4A8C7E]" />
+            <Pencil size={12} className="text-[#3F786C]" />
             Rename
           </button>
           <button
@@ -175,7 +175,7 @@ function ActiveCampaignCard({
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-[#1A2520] truncate">{campaign.name}</p>
         <div className="flex items-center gap-2 mt-1">
-          <p className="text-xs text-[#8AADA8]">{dateRange(campaign.started_at, campaign.ended_at)}</p>
+          <p className="text-xs text-[#51736E]">{dateRange(campaign.started_at, campaign.ended_at)}</p>
           {campaign.is_active && (
             <span className="text-[10px] bg-[#E6F4F1] text-[#0A7A56] px-1.5 py-0.5 rounded font-medium">
               Active
@@ -227,8 +227,8 @@ function ArchivedCampaignCard({
       className="bg-white border border-[rgba(26,101,90,0.10)] rounded-xl p-4 cursor-grab active:cursor-grabbing select-none flex items-center gap-3"
     >
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-[#4A8C7E] truncate">{campaign.name}</p>
-        <p className="text-xs text-[#8AADA8] mt-0.5">{dateRange(campaign.started_at, campaign.ended_at)}</p>
+        <p className="text-sm font-medium text-[#3F786C] truncate">{campaign.name}</p>
+        <p className="text-xs text-[#51736E] mt-0.5">{dateRange(campaign.started_at, campaign.ended_at)}</p>
       </div>
       <KebabMenu onRename={() => onRename(campaign)} onDelete={() => onDelete(campaign)} />
     </div>
@@ -253,7 +253,7 @@ function DragOverlayCard({ campaign }: { campaign: Campaign }) {
   return (
     <div className="bg-white rounded-xl p-4 shadow-xl border border-[rgba(26,101,90,0.20)] cursor-grabbing select-none rotate-1">
       <p className="text-sm font-medium text-[#1A2520] truncate">{campaign.name}</p>
-      <p className="text-xs text-[#8AADA8] mt-0.5">
+      <p className="text-xs text-[#51736E] mt-0.5">
         {dateRange(campaign.started_at, campaign.ended_at)}
       </p>
     </div>
@@ -289,8 +289,8 @@ function DroppableZone({
       }`}
     >
       <div className="flex items-center gap-2 mb-3">
-        <h3 className="text-xs font-semibold text-[#4A8C7E] uppercase tracking-wide">{label}</h3>
-        <span className="text-xs text-[#8AADA8] bg-white border border-[rgba(26,101,90,0.15)] rounded px-1.5 py-0.5 font-medium">
+        <h3 className="text-xs font-semibold text-[#3F786C] uppercase tracking-wide">{label}</h3>
+        <span className="text-xs text-[#51736E] bg-white border border-[rgba(26,101,90,0.15)] rounded px-1.5 py-0.5 font-medium">
           {count}
         </span>
       </div>
@@ -299,7 +299,7 @@ function DroppableZone({
         {isOver && <DropPlaceholder />}
       </div>
       {isEmpty && !isOver && (
-        <p className="text-center text-xs text-[#8AADA8] py-6">
+        <p className="text-center text-xs text-[#51736E] py-6">
           {id === 'my-campaigns' ? 'No campaigns yet' : 'No archived campaigns'}
         </p>
       )}
@@ -346,7 +346,7 @@ function NewCampaignModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm text-[#4A8C7E] hover:text-[#1A2520] transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm text-[#3F786C] hover:text-[#1A2520] transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -354,7 +354,7 @@ function NewCampaignModal({
             type="submit"
             form="new-campaign-form"
             disabled={loading || !name.trim()}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
           >
             {loading && (
               <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -366,14 +366,15 @@ function NewCampaignModal({
     >
       <form id="new-campaign-form" onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Name</label>
+          <label htmlFor="new-campaign-name" className="block text-xs font-medium text-[#3F786C] mb-1.5">Name</label>
           <input
-            autoFocus
+            id="new-campaign-name"
+            data-autofocus
             type="text"
             value={name}
             onChange={(e) => { setName(e.target.value); setError(null) }}
             placeholder="e.g. Summer 2026 Job Search"
-            className="w-full px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.15)] bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
+            className="w-full px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.15)] bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
           />
         </div>
         {error && (
@@ -425,7 +426,7 @@ function RenameCampaignModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm text-[#4A8C7E] hover:text-[#1A2520] transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm text-[#3F786C] hover:text-[#1A2520] transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -433,7 +434,7 @@ function RenameCampaignModal({
             type="submit"
             form="rename-campaign-form"
             disabled={loading || !name.trim() || name.trim() === campaign.name}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1.5"
           >
             {loading && (
               <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -445,13 +446,14 @@ function RenameCampaignModal({
     >
       <form id="rename-campaign-form" onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label className="block text-xs font-medium text-[#4A8C7E] mb-1.5">Name</label>
+          <label htmlFor="rename-campaign-name" className="block text-xs font-medium text-[#3F786C] mb-1.5">Name</label>
           <input
-            autoFocus
+            id="rename-campaign-name"
+            data-autofocus
             type="text"
             value={name}
             onChange={(e) => { setName(e.target.value); setError(null) }}
-            className="w-full px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.15)] bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
+            className="w-full px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.15)] bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
           />
         </div>
         {error && (
@@ -483,14 +485,14 @@ function ConfirmDialog({
         <>
           <button
             onClick={onCancel}
-            className="px-4 py-2 text-sm text-[#4A8C7E] hover:text-[#1A2520] transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm text-[#3F786C] hover:text-[#1A2520] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={onConfirm}
             disabled={isPending}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors disabled:opacity-60 cursor-pointer flex items-center gap-1.5"
+            className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 cursor-pointer flex items-center gap-1.5"
           >
             {isPending && (
               <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -500,7 +502,7 @@ function ConfirmDialog({
         </>
       }
     >
-      <p className="text-sm text-[#4A8C7E]">This will end your current campaign. Continue?</p>
+      <p className="text-sm text-[#3F786C]">This will end your current campaign. Continue?</p>
     </Modal>
   )
 }
@@ -543,7 +545,7 @@ function DeleteCampaignModal({
         isBlocked ? (
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-[#4A8C7E] hover:text-[#1A2520] transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm text-[#3F786C] hover:text-[#1A2520] transition-colors cursor-pointer"
           >
             Got it
           </button>
@@ -552,7 +554,7 @@ function DeleteCampaignModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm text-[#4A8C7E] hover:text-[#1A2520] transition-colors cursor-pointer"
+              className="px-4 py-2 text-sm text-[#3F786C] hover:text-[#1A2520] transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -580,16 +582,17 @@ function DeleteCampaignModal({
             applications and data. This action cannot be undone.
           </p>
           <div>
-            <label className="block text-xs font-medium text-[#1A2520] mb-2">
+            <label htmlFor="delete-campaign-confirm" className="block text-xs font-medium text-[#1A2520] mb-2">
               Type <strong>{campaign.name}</strong> to confirm
             </label>
             <input
-              autoFocus
+              id="delete-campaign-confirm"
+              data-autofocus
               type="text"
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
               placeholder={campaign.name}
-              className="w-full px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.15)] bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#8AADA8] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
+              className="w-full px-3 py-2 text-sm rounded-lg border border-[rgba(26,101,90,0.15)] bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
             />
           </div>
         </div>
@@ -852,8 +855,8 @@ export function CampaignsBoardClient({
       <div className="flex items-center justify-between mb-4">
         {/* Info banner */}
         <div className="flex items-start gap-2.5 bg-[#E6F4F1] border border-[rgba(26,101,90,0.15)] rounded-xl px-4 py-2.5 flex-1 mr-4">
-          <Info size={13} className="text-[#4A8C7E] mt-0.5 flex-shrink-0" />
-          <p className="text-xs text-[#4A8C7E] leading-relaxed">
+          <Info size={13} className="text-[#3F786C] mt-0.5 flex-shrink-0" />
+          <p className="text-xs text-[#3F786C] leading-relaxed">
             Drag campaigns to <strong>Archived</strong> to hide them from your sidebar. Drag them
             back to restore.
           </p>
@@ -861,7 +864,7 @@ export function CampaignsBoardClient({
 
         <button
           onClick={() => setShowNewModal(true)}
-          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0FA878] rounded-lg hover:bg-[#0D9068] transition-colors flex-shrink-0 cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors flex-shrink-0 cursor-pointer"
         >
           <Plus size={14} />
           New campaign

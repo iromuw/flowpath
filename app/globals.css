@@ -19,9 +19,9 @@
 
   /* Text */
   --fp-text-primary:      #1A2520;
-  --fp-text-secondary:    #4A8C7E;
+  --fp-text-secondary:    #3F786C;
   --fp-text-invert:       #FFFFFF;
-  --fp-text-placeholder:  #8AADA8;
+  --fp-text-placeholder:  #51736E;
 
   /* Borders */
   --fp-border:        rgba(26, 101, 90, 0.15);
@@ -36,4 +36,31 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Keyboard focus indicator. Unlayered, so it wins over `focus:outline-none` utilities on buttons
+   and links. Form fields keep their existing focus border/ring. The default colour is >= 3:1 on
+   the light surfaces; the dark sidebar sets --fp-focus to the lighter brand green. */
+:where(a, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--fp-focus, #0B7D59);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tailwind v4 resets buttons to cursor: default; restore the pointer everywhere instead of per-button classes. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }

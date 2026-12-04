@@ -126,17 +126,17 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
 }
 
 export const STATUS_COLORS: Record<ApplicationStatus, string> = {
-  SUBMITTED: 'bg-[#E6F4F1] text-[#4A8C7E]',
+  SUBMITTED: 'bg-[#E6F4F1] text-[#3F786C]',
   APPLICATION_VIEWED: 'bg-[#FAEEDA] text-[#854F0B]',
   PRE_SCREENING: 'bg-[#F0EAFB] text-[#7B3FAC]',
-  FIRST_ROUND: 'bg-[#E6F4F1] text-[#0FA878]',
+  FIRST_ROUND: 'bg-[#E6F4F1] text-[#0B7D59]',
   SECOND_ROUND: 'bg-[#D8F0E5] text-[#1A6B5A]',
-  FINAL_ROUND: 'bg-[#D1ECE0] text-[#0D9068]',
-  OFFER: 'bg-[#E6F4F1] text-[#0FA878]',
-  NO_REPLY: 'bg-[#F1EFF0] text-[#8AADA8]',
+  FINAL_ROUND: 'bg-[#D1ECE0] text-[#0B7555]',
+  OFFER: 'bg-[#E6F4F1] text-[#0B7D59]',
+  NO_REPLY: 'bg-[#F1EFF0] text-[#51736E]',
   WITHDRAWN: 'bg-[#F5E8E8] text-[#C0392B]',
   UNSUCCESSFUL: 'bg-[#F5E8E8] text-[#C0392B]',
-  JOB_CLOSED: 'bg-[#EEF0F2] text-[#6B7A8D]',
+  JOB_CLOSED: 'bg-[#EEF0F2] text-[#616E7F]',
 }
 
 export const JOB_TYPE_LABELS: Record<JobType, string> = {
@@ -168,14 +168,14 @@ export const ALL_STATUSES: ApplicationStatus[] = [
 
 export const STATUS_BADGE_STYLE: Record<ApplicationStatus, string> = {
   SUBMITTED: 'bg-[#EBF3FB] text-[#0A66C2]',
-  APPLICATION_VIEWED: 'bg-[#FBF4E8] text-[#A87820]',
+  APPLICATION_VIEWED: 'bg-[#FBF4E8] text-[#92681C]',
   PRE_SCREENING: 'bg-[#F0EAFB] text-[#7B3FAC]',
-  FIRST_ROUND: 'bg-[#FBF0EB] text-[#C4622E]',
-  SECOND_ROUND: 'bg-[#FBF0EB] text-[#C4622E]',
-  FINAL_ROUND: 'bg-[#FBF0EB] text-[#C4622E]',
+  FIRST_ROUND: 'bg-[#FBF0EB] text-[#AC5628]',
+  SECOND_ROUND: 'bg-[#FBF0EB] text-[#AC5628]',
+  FINAL_ROUND: 'bg-[#FBF0EB] text-[#AC5628]',
   OFFER: 'bg-[#E6F4F1] text-[#0A7A56]',
-  NO_REPLY: 'bg-[#EEF2F3] text-[#5E8088]',
+  NO_REPLY: 'bg-[#EEF2F3] text-[#55737A]',
   WITHDRAWN: 'bg-[#FBE8F2] text-[#A8004F]',
   UNSUCCESSFUL: 'bg-[#FBE8F2] text-[#A8004F]',
-  JOB_CLOSED: 'bg-[#EEF0F2] text-[#6B7A8D]',
+  JOB_CLOSED: 'bg-[#EEF0F2] text-[#616E7F]',
 }
