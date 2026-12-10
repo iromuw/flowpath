@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { timingSafeEqual } from 'node:crypto'
 import { prisma } from '@/lib/prisma'
 import type { JobType, WorkMode } from '@/lib/types'
+import { parseAiScore, toMatchScore } from '@/lib/matchScore'
 
 // Machine-to-machine endpoint for job-radar (Daruma): bulk-adds scored jobs to Saved Jobs.
 // Auth: `Authorization: Bearer ${JOB_RADAR_SECRET}`; jobs go to the user JOB_RADAR_USER_EMAIL.
@@ -20,6 +21,7 @@ type IncomingJob = {
   job_type?: string
   work_mode?: string
   notes?: string
+  match_score: number | null
 }
 
 function authorized(request: NextRequest): boolean {
@@ -59,6 +61,7 @@ export async function POST(request: NextRequest) {
       location: str(r.location, 300), platform: str(r.platform, 100),
       salary_range: str(r.salary_range, 100), job_type: str(r.job_type, 20),
       work_mode: str(r.work_mode, 20), notes: str(r.notes, 2000),
+      match_score: toMatchScore(r.match_score) ?? parseAiScore(str(r.notes, 2000)),
     })
   }
 
@@ -91,6 +94,7 @@ export async function POST(request: NextRequest) {
         location: j.location,
         salary_range: j.salary_range,
         notes: j.notes,
+        match_score: j.match_score,
         platform_id: j.platform ? platformIds.get(j.platform) : null,
         job_type: JOB_TYPES.includes(j.job_type as JobType) ? (j.job_type as JobType) : 'FULL_TIME',
         work_mode: WORK_MODES.includes(j.work_mode as WorkMode) ? (j.work_mode as WorkMode) : 'REMOTE',

@@ -178,6 +178,7 @@ describe('POST /api/ingest/saved-jobs — success', () => {
           location: 'Sydney',
           salary_range: '$150k',
           notes: 'score 9',
+          match_score: null,
           platform_id: 'plat-Himalayas',
           job_type: 'CONTRACT',
           work_mode: 'HYBRID',
@@ -190,6 +191,7 @@ describe('POST /api/ingest/saved-jobs — success', () => {
           location: undefined,
           salary_range: undefined,
           notes: undefined,
+          match_score: null,
           platform_id: null,
           job_type: 'FULL_TIME',
           work_mode: 'REMOTE',
@@ -233,5 +235,31 @@ describe('POST /api/ingest/saved-jobs — success', () => {
     const res = await POST(req({ jobs: [job()] }))
     expect(res.status).toBe(500)
     expect(await res.json()).toEqual({ error: 'Failed to save jobs' })
+  })
+})
+
+describe('POST /api/ingest/saved-jobs — match score', () => {
+  const sentScore = () => (db.savedJob.createMany.mock.calls[0][0] as { data: { match_score: number | null }[] }).data.map((d) => d.match_score)
+
+  it('stores match_score when sent', async () => {
+    await POST(req({ jobs: [job({ match_score: 88, notes: '🎎 Daruma ⭐ 50/100' })] }))
+    expect(sentScore()).toEqual([88])
+  })
+
+  it('falls back to the ⭐ score in notes', async () => {
+    await POST(req({ jobs: [job({ notes: '🎎 Daruma ⭐ 77/100 · 很適合' })] }))
+    expect(sentScore()).toEqual([77])
+  })
+
+  it('ignores keyword scores and out-of-range values', async () => {
+    await POST(
+      req({
+        jobs: [
+          job({ notes: '🎎 Daruma 關鍵字分數 12' }),
+          job({ job_url: 'https://jobs.example.com/2', match_score: 150 }),
+        ],
+      }),
+    )
+    expect(sentScore()).toEqual([null, null])
   })
 })
