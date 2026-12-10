@@ -39,7 +39,7 @@ function SavedJobsContent() {
   const fetchJobs = useCallback(async () => {
     try {
       const res = await fetch('/api/saved-jobs')
-      setSavedJobs(await res.json())
+      if (res.ok) setSavedJobs(await res.json())
     } catch {
       // leave state intact on error
     } finally {

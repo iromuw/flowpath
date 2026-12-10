@@ -7,7 +7,7 @@ vi.mock('@/lib/auth', () => ({ authOptions: {} }))
 vi.mock('@/lib/prisma', () => ({
   prisma: {
     $transaction: vi.fn(),
-    savedJob: { findUnique: vi.fn(), update: vi.fn() },
+    savedJob: { findUnique: vi.fn(), updateMany: vi.fn() },
     application: { create: vi.fn(), delete: vi.fn() },
   },
 }))
@@ -45,16 +45,18 @@ beforeEach(() => {
   vi.resetAllMocks()
   session.mockResolvedValue({ user: { id: 'user-1' } } as never)
   db.$transaction.mockImplementation((async (fn: (tx: unknown) => unknown) => fn(prisma)) as never)
-  db.savedJob.findUnique.mockResolvedValue({ ...SAVED } as never)
   db.application.create.mockResolvedValue({ id: 'a1' } as never)
-  db.savedJob.update.mockResolvedValue({ ...SAVED, application_id: 'a1' } as never)
+  db.savedJob.findUnique
+    .mockResolvedValueOnce({ ...SAVED } as never)
+    .mockResolvedValue({ ...SAVED, application_id: 'a1' } as never)
+  db.savedJob.updateMany.mockResolvedValue({ count: 1 } as never)
 })
 
 describe('POST /api/saved-jobs/[id]/apply', () => {
   it('creates an application from the saved job and links it', async () => {
     const res = await post({ campaign_id: 'c1' })
     expect(res.status).toBe(201)
-    expect(db.savedJob.findUnique).toHaveBeenCalledWith({ where: { id: 'j1', user_id: 'user-1' } })
+    expect(db.savedJob.findUnique).toHaveBeenNthCalledWith(1, { where: { id: 'j1', user_id: 'user-1' } })
     expect(createdData()).toMatchObject({
       user_id: 'user-1',
       job_title: 'Frontend Engineer',
@@ -72,13 +74,16 @@ describe('POST /api/saved-jobs/[id]/apply', () => {
       status_history: { create: { status: 'SUBMITTED' } },
     })
     expect(createdData().submitted_date).toBeInstanceOf(Date)
-    expect(db.savedJob.update).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { id: 'j1' }, data: { application_id: 'a1' } }),
-    )
+    // Link only if still unlinked, so a concurrent apply can't overwrite it.
+    expect(db.savedJob.updateMany).toHaveBeenCalledWith({
+      where: { id: 'j1', application_id: null },
+      data: { application_id: 'a1' },
+    })
     expect((await res.json()).application_id).toBe('a1')
   })
 
   it('falls back to "Not specified" when location is empty', async () => {
+    db.savedJob.findUnique.mockReset()
     db.savedJob.findUnique.mockResolvedValue({ ...SAVED, location: null } as never)
     await post()
     expect(createdData().location).toBe('Not specified')
@@ -90,12 +95,22 @@ describe('POST /api/saved-jobs/[id]/apply', () => {
   })
 
   it('returns 409 when already applied', async () => {
+    db.savedJob.findUnique.mockReset()
     db.savedJob.findUnique.mockResolvedValue({ ...SAVED, application_id: 'a0' } as never)
     expect((await post()).status).toBe(409)
     expect(db.application.create).not.toHaveBeenCalled()
   })
 
+  it('returns 409 and rolls back when a concurrent request linked it first', async () => {
+    db.savedJob.updateMany.mockResolvedValue({ count: 0 } as never)
+    const res = await post()
+    expect(res.status).toBe(409)
+    // the transaction callback must throw so Postgres rolls back the just-created application
+    await expect(db.$transaction.mock.results[0].value).rejects.toBeDefined()
+  })
+
   it("returns 404 for another user's saved job", async () => {
+    db.savedJob.findUnique.mockReset()
     db.savedJob.findUnique.mockResolvedValue(null as never)
     expect((await post()).status).toBe(404)
     expect(db.application.create).not.toHaveBeenCalled()
@@ -109,6 +124,7 @@ describe('POST /api/saved-jobs/[id]/apply', () => {
 
 describe('DELETE /api/saved-jobs/[id]/apply', () => {
   it('deletes the linked application', async () => {
+    db.savedJob.findUnique.mockReset()
     db.savedJob.findUnique.mockResolvedValue({ ...SAVED, application_id: 'a1' } as never)
     const res = await del()
     expect(res.status).toBe(204)

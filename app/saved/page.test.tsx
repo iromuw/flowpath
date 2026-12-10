@@ -145,6 +145,19 @@ describe('SavedJobsPage', () => {
     expect(await screen.findByText('No jobs in this view')).toBeInTheDocument()
   })
 
+  it('survives a failed reload without crashing', async () => {
+    render(<SavedJobsPage />)
+    await box('Frontend Engineer')
+    fetchMock.mockImplementation(async (url: string) =>
+      url === '/api/saved-jobs'
+        ? { ok: false, status: 401, json: async () => ({ error: 'Unauthorized' }) }
+        : { ok: true, status: 201, json: async () => ({}) },
+    )
+    await userEvent.click(await box('Frontend Engineer'))
+    await waitFor(() => expect(fetchMock.mock.calls.filter(([u]) => u === '/api/saved-jobs')).toHaveLength(2))
+    expect(screen.getByRole('heading', { name: 'Saved Jobs' })).toBeInTheDocument()
+  })
+
   it('keeps the first-run empty state when nothing is saved', async () => {
     jobs = []
     render(<SavedJobsPage />)

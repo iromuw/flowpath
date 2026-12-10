@@ -5,6 +5,9 @@ import { prisma } from '@/lib/prisma'
 
 const SAVED_JOB_INCLUDE = { platform: true, application: { select: { id: true, current_status: true } } } as const
 
+// Thrown inside the transaction so Postgres rolls back the application it just created.
+class AlreadyApplied extends Error {}
+
 // Tick "Applied": create an Application from the saved job and link it (one per saved job).
 export async function POST(request: NextRequest, ctx: RouteContext<'/api/saved-jobs/[id]/apply'>) {
   const session = await getServerSession(authOptions)
@@ -40,17 +43,22 @@ export async function POST(request: NextRequest, ctx: RouteContext<'/api/saved-j
         },
       })
 
-      return tx.savedJob.update({
-        where: { id },
+      // Link only if still unlinked: two concurrent requests both pass the check above,
+      // and only one may win; the loser rolls back instead of orphaning a duplicate.
+      const { count } = await tx.savedJob.updateMany({
+        where: { id, application_id: null },
         data: { application_id: application.id },
-        include: SAVED_JOB_INCLUDE,
       })
+      if (count === 0) throw new AlreadyApplied()
+
+      return tx.savedJob.findUnique({ where: { id }, include: SAVED_JOB_INCLUDE })
     })
 
     if (result === 404) return Response.json({ error: 'Not found' }, { status: 404 })
     if (result === 409) return Response.json({ error: 'Already applied' }, { status: 409 })
     return Response.json(result, { status: 201 })
   } catch (error) {
+    if (error instanceof AlreadyApplied) return Response.json({ error: 'Already applied' }, { status: 409 })
     console.error(error)
     return Response.json({ error: 'Failed to mark as applied' }, { status: 500 })
   }
