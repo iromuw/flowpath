@@ -35,11 +35,11 @@ enum WorkMode {
 }
 
 model User {
-  id           String        @id @default(cuid())
-  email        String        @unique
-  password     String
-  name         String?
-  created_at   DateTime      @default(now())
+  id         String   @id @default(cuid())
+  email      String   @unique
+  password   String
+  name       String?
+  created_at DateTime @default(now())
 
   applications  Application[]
   saved_jobs    SavedJob[]
@@ -100,10 +100,11 @@ model Application {
   created_at     DateTime          @default(now())
   updated_at     DateTime          @updatedAt
 
-  user           User?             @relation(fields: [user_id], references: [id])
-  platform       JobPlatform?      @relation(fields: [platform_id], references: [id])
-  campaign       Campaign?         @relation(fields: [campaign_id], references: [id])
+  user           User?           @relation(fields: [user_id], references: [id])
+  platform       JobPlatform?    @relation(fields: [platform_id], references: [id])
+  campaign       Campaign?       @relation(fields: [campaign_id], references: [id])
   status_history StatusHistory[]
+  saved_job      SavedJob?
 
   @@map("applications")
 }
@@ -122,24 +123,27 @@ model StatusHistory {
 }
 
 model SavedJob {
-  id           String    @id @default(uuid())
-  user_id      String?
-  job_title    String
-  company      String
-  location     String?
-  platform_id  String?
-  job_url      String?
-  company_url  String?
-  salary_range String?
-  job_type     JobType
-  work_mode    WorkMode
-  notes        String?
-  deadline     DateTime?
-  created_at   DateTime  @default(now())
-  updated_at   DateTime  @updatedAt
+  id             String    @id @default(uuid())
+  user_id        String?
+  job_title      String
+  company        String
+  location       String?
+  platform_id    String?
+  job_url        String?
+  company_url    String?
+  salary_range   String?
+  job_type       JobType
+  work_mode      WorkMode
+  notes          String?
+  deadline       DateTime?
+  match_score    Float?
+  application_id String?   @unique
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
 
-  user         User?        @relation(fields: [user_id], references: [id])
-  platform     JobPlatform? @relation(fields: [platform_id], references: [id])
+  user        User?        @relation(fields: [user_id], references: [id])
+  platform    JobPlatform? @relation(fields: [platform_id], references: [id])
+  application Application? @relation(fields: [application_id], references: [id], onDelete: SetNull)
 
   @@map("saved_jobs")
 }

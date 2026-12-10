@@ -107,6 +107,9 @@ export interface SavedJob {
   work_mode: WorkMode
   notes: string | null
   deadline: string | null
+  match_score: number | null
+  application_id: string | null
+  application: { id: string; current_status: ApplicationStatus } | null
   created_at: string
   updated_at: string
 }
