@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   List,
   BarChart2,
-  Calendar,
   Bookmark,
   Settings,
   LogOut,
@@ -20,7 +19,6 @@ const NAV_ITEMS = [
   { href: '/', title: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/applications', title: 'All Applications', icon: List, exact: false },
   { href: '/analytics', title: 'Analytics', icon: BarChart2, exact: false },
-  { href: '/calendar', title: 'Calendar', icon: Calendar, exact: false },
   { href: '/saved', title: 'Saved Jobs', icon: Bookmark, exact: false },
   { href: '/settings', title: 'Settings', icon: Settings, exact: false },
 ]
@@ -81,10 +79,6 @@ export function Sidebar() {
                 </Link>
               )
             })}
-            <span className="flex items-center gap-2 w-full pl-5 pr-3 py-1.5 text-xs text-white/50 cursor-not-allowed">
-              Token
-              <span className="text-[9px] bg-white/10 px-1.5 py-0.5 rounded font-medium">soon</span>
-            </span>
           </div>
         </nav>
       )}

@@ -9,12 +9,12 @@ Next.js 16 (App Router, dev uses webpack), React 19, Prisma v7 with `@prisma/ada
 **Why:** Personal job-application tracker.
 
 **Routes:**
-- `/` Dashboard, `/applications` (+ `/applications/[id]`), `/analytics`, `/calendar` (placeholder), `/saved`
+- `/` Dashboard, `/applications` (+ `/applications/[id]`), `/analytics`, `/saved`
 - `/settings/profile`, `/settings/platforms`, `/settings/campaigns` (`/settings` redirects to profile)
 - `/login`, `/forgot-password`, `/reset-password`
 - API: `/api/applications`, `/api/stats`, `/api/saved-jobs`, `/api/platforms`, `/api/ingest/saved-jobs` (job-radar), `/api/cron/check-no-reply`, `/api/cron/ping`, `/api/password-reset/*`
 
-**Schema:** User, Campaign, Application (optional `campaign_id`), StatusHistory, SavedJob (not campaign-scoped), JobPlatform, personal access tokens.
+**Schema:** User, Campaign, Application (optional `campaign_id`), StatusHistory, SavedJob (not campaign-scoped), JobPlatform.
 
 **Campaigns:** split the job search into time periods. Only one active at a time; `CampaignContext` provides `activeCampaign`, pages pass `?campaignId=`. Selector sits in the Sidebar; settings sub-nav is in the sidebar on lg, tabs in the settings layout below lg.
 

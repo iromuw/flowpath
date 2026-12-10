@@ -30,7 +30,7 @@ Flowpath is organized around three activities that make a job search actually wo
 
 - **Track** — every application, status, contact, and deadline in one place. No more reconstructing history from your inbox.
 - **Analyze** — understand what's working: which channels are converting, which roles you're getting traction in, which stages you're dropping off at. Search strategy should be data-driven.
-- **Plan** — use what you know to decide where to focus next. Calendar view, upcoming deadlines, and momentum indicators keep you moving intentionally.
+- **Plan** — use what you know to decide where to focus next. Upcoming deadlines and momentum indicators keep you moving intentionally.
 
 **On the name:** "Flow" is the psychological state of focused, forward progress — when you're not fighting your tools or second-guessing your process. "Path" means direction and intentionality — knowing where you're headed and why. Together, Flowpath describes exactly what the product tries to produce: a job search that feels purposeful instead of chaotic.
 
@@ -45,10 +45,6 @@ Flowpath is organized around three activities that make a job search actually wo
 **Analytics** — turn your search history into insight. See application volume over time, stage conversion rates, response rates by channel, and where you're spending effort vs. getting results.
 
 **Saved Jobs** — capture opportunities before you apply. Research, compare, and decide with full context intact — not just a URL you'll forget about.
-
-### Planned
-
-**Calendar** — interviews, follow-ups, and self-imposed deadlines in a unified view. Never miss a window because it was buried in a different tab. The page exists as a placeholder; the calendar itself is not built yet.
 
 ---
 
@@ -91,7 +87,6 @@ The name carries two meanings: Flow (the psychological state of focused, effortl
 ## Future Improvements
 
 - Email parsing to auto-log application confirmations and interview invites
-- LinkedIn / job board integration for one-click saving
 - Smarter analytics: predicted response rates, best days to apply, role fit scoring
 - Reminder system with nudges for follow-ups and stale applications
 - AI-generated weekly search summaries

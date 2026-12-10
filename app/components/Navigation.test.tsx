@@ -22,7 +22,7 @@ describe('Sidebar', () => {
     render(<Sidebar />)
     const main = screen.getByRole('navigation', { name: 'Main' })
     const names = within(main).getAllByRole('link').map((l) => l.getAttribute('aria-label'))
-    expect(names).toEqual(['Dashboard', 'All Applications', 'Analytics', 'Calendar', 'Saved Jobs', 'Settings'])
+    expect(names).toEqual(['Dashboard', 'All Applications', 'Analytics', 'Saved Jobs', 'Settings'])
   })
 
   it.each([
