@@ -10,8 +10,8 @@ export async function GET() {
   try {
     const savedJobs = await prisma.savedJob.findMany({
       where: { user_id: session.user.id },
-      include: { platform: true },
-      orderBy: { created_at: 'desc' },
+      include: { platform: true, application: { select: { id: true, current_status: true } } },
+      orderBy: [{ match_score: { sort: 'desc', nulls: 'last' } }, { created_at: 'desc' }],
     })
     return Response.json(savedJobs)
   } catch (error) {

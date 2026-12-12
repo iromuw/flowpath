@@ -1,68 +1,45 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
-import { SavedJob } from '@/lib/types'
+import { Suspense, useState, useEffect, useCallback } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { toast } from 'sonner'
+import { SavedJob, STATUS_LABELS } from '@/lib/types'
+import { useCampaign } from '@/app/contexts/CampaignContext'
 import { PageShell } from '@/app/components/PageShell'
+import { ConfirmDeleteModal } from '@/app/components/ConfirmDeleteModal'
 import { SaveJobModal } from './SaveJobModal'
+import { SavedJobsTable, PAGE_SIZE_OPTIONS } from './SavedJobsTable'
+import { paginate } from './paginate'
 
-// Only link http(s) URLs — job_url can be typed by hand in SaveJobModal, so never render e.g. javascript: links.
-const safeUrl = (url: string | null) => (url && /^https?:\/\//i.test(url) ? url : null)
+type Filter = 'NOT_APPLIED' | 'APPLIED' | 'ALL'
+const FILTERS: { key: Filter; label: string }[] = [
+  { key: 'NOT_APPLIED', label: 'Not applied' },
+  { key: 'APPLIED', label: 'Applied' },
+  { key: 'ALL', label: 'All' },
+]
 
-function SavedJobCard({ job }: { job: SavedJob }) {
-  const url = safeUrl(job.job_url)
-  return (
-    <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
-      <div className="flex items-start justify-between gap-2 mb-1">
-        <h2 className="text-sm font-medium text-[#1A2520] leading-snug">
-          {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0B7D59] hover:underline">
-              {job.job_title}
-            </a>
-          ) : (
-            job.job_title
-          )}
-        </h2>
-      </div>
-      <p className="text-xs text-[#3F786C]">
-        {job.company}
-        {job.location ? ` · ${job.location}` : ''}
-      </p>
-      {job.salary_range && (
-        <p className="text-xs text-[#3F786C] mt-1">{job.salary_range}</p>
-      )}
-      {job.notes && (
-        <p className="text-xs text-[#3F786C] mt-2 line-clamp-2">{job.notes}</p>
-      )}
-      <div className="flex items-center justify-between gap-2 mt-3">
-        <p className="text-[10px] text-[#51736E]">
-          Saved {new Date(job.created_at).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric' })}
-          {job.platform ? ` · ${job.platform.name}` : ''}
-        </p>
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-[#0B7D59] hover:text-[#09684A] hover:underline whitespace-nowrap"
-          >
-            Open job ↗
-          </a>
-        )}
-      </div>
-    </div>
-  )
-}
+function SavedJobsContent() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const { activeCampaign } = useCampaign()
 
-export default function SavedJobsPage() {
+  const filter: Filter = FILTERS.some((f) => f.key === searchParams.get('filter'))
+    ? (searchParams.get('filter') as Filter)
+    : 'NOT_APPLIED'
+  const sizeParam = Number(searchParams.get('pageSize'))
+  const pageSize = PAGE_SIZE_OPTIONS.includes(sizeParam) ? sizeParam : 10
+  const pageParam = Number(searchParams.get('page') ?? '1') || 1
+
   const [savedJobs, setSavedJobs] = useState<SavedJob[]>([])
   const [loading, setLoading] = useState(true)
   const [showModal, setShowModal] = useState(false)
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set())
+  const [confirming, setConfirming] = useState<SavedJob | null>(null)
 
   const fetchJobs = useCallback(async () => {
     try {
       const res = await fetch('/api/saved-jobs')
-      const data = await res.json()
-      setSavedJobs(data)
+      if (res.ok) setSavedJobs(await res.json())
     } catch {
       // leave state intact on error
     } finally {
@@ -73,6 +50,51 @@ export default function SavedJobsPage() {
   useEffect(() => {
     fetchJobs()
   }, [fetchJobs])
+
+  function updateUrl(updates: { filter?: Filter; page?: number; pageSize?: number }) {
+    const params = new URLSearchParams(searchParams.toString())
+    for (const [k, v] of Object.entries(updates)) params.set(k, String(v))
+    router.replace(`/saved?${params.toString()}`)
+  }
+
+  // Optimistic: flip the row locally, then refetch; on failure put it back.
+  async function setApplied(job: SavedJob, apply: boolean) {
+    setPendingIds((s) => new Set(s).add(job.id))
+    setSavedJobs((list) =>
+      list.map((j) => (j.id === job.id ? { ...j, application_id: apply ? 'pending' : null, application: apply ? j.application : null } : j)),
+    )
+    try {
+      const res = await fetch(`/api/saved-jobs/${job.id}/apply`, {
+        method: apply ? 'POST' : 'DELETE',
+        headers: { 'content-type': 'application/json' },
+        body: apply ? JSON.stringify({ campaign_id: activeCampaign?.id ?? null }) : undefined,
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      await fetchJobs()
+    } catch {
+      setSavedJobs((list) => list.map((j) => (j.id === job.id ? job : j)))
+      toast.error('Could not update — try again')
+    } finally {
+      setPendingIds((s) => {
+        const next = new Set(s)
+        next.delete(job.id)
+        return next
+      })
+    }
+  }
+
+  function handleToggle(job: SavedJob) {
+    if (pendingIds.has(job.id)) return
+    if (!job.application_id) return void setApplied(job, true)
+    // Unticking deletes the application; ask first if it has moved past Submitted.
+    if (job.application && job.application.current_status !== 'SUBMITTED') return setConfirming(job)
+    void setApplied(job, false)
+  }
+
+  const filtered = savedJobs.filter((j) =>
+    filter === 'ALL' ? true : filter === 'APPLIED' ? !!j.application_id : !j.application_id,
+  )
+  const { visible, page, totalPages } = paginate(filtered, pageParam, pageSize)
 
   return (
     <PageShell>
@@ -122,17 +144,65 @@ export default function SavedJobsPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-3">
-            {savedJobs.map((job) => (
-              <SavedJobCard key={job.id} job={job} />
-            ))}
+          <div className="flex flex-col gap-3">
+            <div role="group" aria-label="Filter saved jobs" className="flex gap-1.5">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.key}
+                  type="button"
+                  aria-pressed={filter === f.key}
+                  onClick={() => updateUrl({ filter: f.key, page: 1 })}
+                  className={`text-[11px] px-2.5 py-1 rounded-full border transition-colors whitespace-nowrap ${
+                    filter === f.key
+                      ? 'text-white bg-[#0B7D59] border-transparent'
+                      : 'border-[rgba(26,101,90,0.15)] text-[#3F786C] bg-transparent hover:bg-[#E6F4F1]'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+            {filtered.length === 0 ? (
+              <p className="py-12 text-center text-sm text-[#3F786C]">No jobs in this view</p>
+            ) : (
+              <SavedJobsTable
+                jobs={visible}
+                page={page}
+                pageSize={pageSize}
+                totalCount={filtered.length}
+                totalPages={totalPages}
+                pendingIds={pendingIds}
+                onToggleApplied={handleToggle}
+                onPageChange={(p) => updateUrl({ page: p })}
+                onPageSizeChange={(s) => updateUrl({ pageSize: s, page: 1 })}
+              />
+            )}
           </div>
         )}
       </div>
 
-      {showModal && (
-        <SaveJobModal onClose={() => setShowModal(false)} onCreated={fetchJobs} />
+      {showModal && <SaveJobModal onClose={() => setShowModal(false)} onCreated={fetchJobs} />}
+
+      {confirming?.application && (
+        <ConfirmDeleteModal
+          title={`${confirming.job_title} at ${confirming.company}`}
+          subtitle={`It is at ${STATUS_LABELS[confirming.application.current_status]}. Unticking deletes this application.`}
+          onCancel={() => setConfirming(null)}
+          onConfirm={() => {
+            const job = confirming
+            setConfirming(null)
+            void setApplied(job, false)
+          }}
+        />
       )}
     </PageShell>
+  )
+}
+
+export default function SavedJobsPage() {
+  return (
+    <Suspense>
+      <SavedJobsContent />
+    </Suspense>
   )
 }
