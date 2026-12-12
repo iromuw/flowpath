@@ -145,6 +145,16 @@ describe('SavedJobsPage', () => {
     expect(await screen.findByText('No jobs in this view')).toBeInTheDocument()
   })
 
+  it('reloads the list after a failed update so the row shows the server state', async () => {
+    applyStatus = 409 // e.g. already ticked in another tab
+    render(<SavedJobsPage />)
+    await box('Frontend Engineer')
+    jobs = [job({ application_id: 'a9', application: { id: 'a9', current_status: 'SUBMITTED' } })]
+    await userEvent.click(await box('Frontend Engineer'))
+    await waitFor(() => expect(toast.error).toHaveBeenCalled())
+    await waitFor(() => expect(fetchMock.mock.calls.filter(([u]) => u === '/api/saved-jobs')).toHaveLength(2))
+  })
+
   it('survives a failed reload without crashing', async () => {
     render(<SavedJobsPage />)
     await box('Frontend Engineer')

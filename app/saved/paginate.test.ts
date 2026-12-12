@@ -12,6 +12,10 @@ describe('paginate', () => {
     expect(paginate(items, 4, 10)).toMatchObject({ page: 3, visible: [20, 21, 22, 23, 24] })
   })
 
+  it('rounds a fractional page down', () => {
+    expect(paginate(items, 2.5, 10)).toMatchObject({ page: 2, visible: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19] })
+  })
+
   it('handles an empty list', () => {
     expect(paginate([], 2, 10)).toEqual({ visible: [], page: 1, totalPages: 1 })
   })

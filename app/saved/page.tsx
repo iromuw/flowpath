@@ -72,8 +72,10 @@ function SavedJobsContent() {
       if (!res.ok) throw new Error(String(res.status))
       await fetchJobs()
     } catch {
+      // Revert now, then reload: the snapshot may be stale (e.g. ticked in another tab).
       setSavedJobs((list) => list.map((j) => (j.id === job.id ? job : j)))
       toast.error('Could not update — try again')
+      void fetchJobs()
     } finally {
       setPendingIds((s) => {
         const next = new Set(s)
