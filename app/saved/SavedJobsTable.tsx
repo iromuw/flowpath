@@ -19,7 +19,11 @@ interface Props {
   totalCount: number
   totalPages: number
   pendingIds: Set<string>
+  selectedIds: Set<string>
+  onToggleSelect: (id: string) => void
+  onToggleSelectAll: () => void
   onToggleApplied: (job: SavedJob) => void
+  onDismiss: (job: SavedJob) => void
   onPageChange: (page: number) => void
   onPageSizeChange: (size: number) => void
 }
@@ -31,23 +35,48 @@ export function SavedJobsTable({
   totalCount,
   totalPages,
   pendingIds,
+  selectedIds,
+  onToggleSelect,
+  onToggleSelectAll,
   onToggleApplied,
+  onDismiss,
   onPageChange,
   onPageSizeChange,
 }: Props) {
+  // Only unapplied jobs can be dismissed, so only they are selectable.
+  const selectable = jobs.filter((j) => !j.application_id)
+  const selectedHere = selectable.filter((j) => selectedIds.has(j.id)).length
+  const allSelected = selectable.length > 0 && selectedHere === selectable.length
+
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full table-fixed border-collapse">
           <thead className="bg-[#E6F4F1]">
             <tr>
-              <th className={`${TH} w-16`}>Applied</th>
+              <th className={`${TH} w-10 pr-0`}>
+                {selectable.length > 0 && (
+                  <input
+                    type="checkbox"
+                    checked={allSelected}
+                    ref={(el) => {
+                      if (el) el.indeterminate = selectedHere > 0 && !allSelected
+                    }}
+                    onChange={onToggleSelectAll}
+                    aria-label="Select all unapplied jobs on this page"
+                    className="w-4 h-4 accent-[#0B7D59] cursor-pointer align-middle"
+                  />
+                )}
+              </th>
               <th className={`${TH} w-16`}>Score</th>
               <th className={TH}>Role / Company</th>
               <th className={`${TH} hidden md:table-cell w-[22%]`}>Location</th>
               <th className={`${TH} hidden md:table-cell w-[12%]`}>Platform</th>
               <th className={`${TH} hidden lg:table-cell w-[12%]`}>Salary</th>
               <th className={`${TH} hidden lg:table-cell w-28`}>Saved</th>
+              <th className={`${TH} w-40`}>
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -57,17 +86,20 @@ export function SavedJobsTable({
               return (
                 <tr
                   key={job.id}
-                  className={`border-b border-[rgba(26,101,90,0.15)] last:border-b-0 ${applied ? 'bg-[#F7FBFA]' : ''}`}
+                  className={`border-b border-[rgba(26,101,90,0.15)] last:border-b-0 ${
+                    selectedIds.has(job.id) ? 'bg-[#E6F4F1]' : applied ? 'bg-[#F7FBFA]' : ''
+                  }`}
                 >
-                  <td className="px-4 py-3">
-                    <input
-                      type="checkbox"
-                      checked={applied}
-                      disabled={pendingIds.has(job.id)}
-                      onChange={() => onToggleApplied(job)}
-                      aria-label={`Mark ${job.job_title} at ${job.company} as applied`}
-                      className="w-4 h-4 accent-[#0B7D59] cursor-pointer disabled:cursor-wait"
-                    />
+                  <td className="pl-4 py-3">
+                    {!applied && (
+                      <input
+                        type="checkbox"
+                        checked={selectedIds.has(job.id)}
+                        onChange={() => onToggleSelect(job.id)}
+                        aria-label={`Select ${job.job_title} at ${job.company}`}
+                        className="w-4 h-4 accent-[#0B7D59] cursor-pointer align-middle"
+                      />
+                    )}
                   </td>
                   <td className="px-4 py-3 text-sm font-medium text-[#1A2520] tabular-nums">
                     {job.match_score ?? <span className="text-[#51736E]">—</span>}
@@ -105,6 +137,38 @@ export function SavedJobsTable({
                       year: 'numeric',
                     })}
                   </td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center justify-end gap-3">
+                      <button
+                        type="button"
+                        aria-pressed={applied}
+                        disabled={pendingIds.has(job.id)}
+                        onClick={() => onToggleApplied(job)}
+                        aria-label={`Mark ${job.job_title} at ${job.company} as applied`}
+                        className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap disabled:opacity-60 disabled:cursor-wait ${
+                          applied
+                            ? 'text-[#0B7D59] bg-[#E6F4F1] border-transparent hover:bg-[#D3ECE6]'
+                            : 'text-[#3F786C] border-[rgba(26,101,90,0.3)] hover:bg-[#E6F4F1]'
+                        }`}
+                      >
+                        {applied ? 'Applied ✓' : 'Mark applied'}
+                      </button>
+                      {!applied && (
+                        <button
+                          type="button"
+                          title="Dismiss"
+                          onClick={() => onDismiss(job)}
+                          disabled={pendingIds.has(job.id)}
+                          aria-label={`Dismiss ${job.job_title} at ${job.company}`}
+                          className="p-1 rounded text-[#51736E] hover:text-[#C0392B] hover:bg-[#F5E8E8] transition-colors disabled:opacity-40"
+                        >
+                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                          </svg>
+                        </button>
+                      )}
+                    </div>
+                  </td>
                 </tr>
               )
             })}
@@ -134,10 +198,22 @@ export function SavedJobsTable({
             {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, totalCount)} of {totalCount}
           </span>
           <div className="flex items-center gap-1">
-            <button type="button" aria-label="Previous page" onClick={() => onPageChange(page - 1)} disabled={page <= 1} className={PAGER_BTN}>
+            <button
+              type="button"
+              aria-label="Previous page"
+              onClick={() => onPageChange(page - 1)}
+              disabled={page <= 1}
+              className={PAGER_BTN}
+            >
               ←
             </button>
-            <button type="button" aria-label="Next page" onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} className={PAGER_BTN}>
+            <button
+              type="button"
+              aria-label="Next page"
+              onClick={() => onPageChange(page + 1)}
+              disabled={page >= totalPages}
+              className={PAGER_BTN}
+            >
               →
             </button>
           </div>

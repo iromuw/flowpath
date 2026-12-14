@@ -9,7 +9,7 @@ export async function GET() {
 
   try {
     const savedJobs = await prisma.savedJob.findMany({
-      where: { user_id: session.user.id },
+      where: { user_id: session.user.id, dismissed_at: null },
       include: { platform: true, application: { select: { id: true, current_status: true } } },
       orderBy: [{ match_score: { sort: 'desc', nulls: 'last' } }, { created_at: 'desc' }],
     })
