@@ -33,14 +33,14 @@ function ApplicationsContent() {
     try {
       const qs = campaignId ? `?campaignId=${campaignId}` : ''
       const res = await fetch(`/api/applications${qs}`)
-      const data = await res.json()
-      setApplications(data)
+      if (res.status === 401) return router.replace('/login')
+      if (res.ok) setApplications(await res.json())
     } catch {
       // leave state intact on error
     } finally {
       setLoading(false)
     }
-  }, [campaignId])
+  }, [campaignId, router])
 
   useEffect(() => {
     fetchApps()

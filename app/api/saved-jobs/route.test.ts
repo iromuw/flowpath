@@ -25,10 +25,10 @@ describe('GET /api/saved-jobs', () => {
     expect(db.savedJob.findMany).not.toHaveBeenCalled()
   })
 
-  it('orders by score then newest and includes the application', async () => {
+  it('hides dismissed jobs, orders by score then newest and includes the application', async () => {
     await GET()
     expect(db.savedJob.findMany).toHaveBeenCalledWith({
-      where: { user_id: 'user-1' },
+      where: { user_id: 'user-1', dismissed_at: null },
       include: { platform: true, application: { select: { id: true, current_status: true } } },
       orderBy: [{ match_score: { sort: 'desc', nulls: 'last' } }, { created_at: 'desc' }],
     })

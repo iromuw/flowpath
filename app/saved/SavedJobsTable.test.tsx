@@ -35,7 +35,11 @@ function setup(jobs: SavedJob[], over: Partial<Parameters<typeof SavedJobsTable>
     totalCount: jobs.length,
     totalPages: 1,
     pendingIds: new Set<string>(),
+    selectedIds: new Set<string>(),
+    onToggleSelect: vi.fn(),
+    onToggleSelectAll: vi.fn(),
     onToggleApplied: vi.fn(),
+    onDismiss: vi.fn(),
     onPageChange: vi.fn(),
     onPageSizeChange: vi.fn(),
     ...over,
@@ -51,22 +55,39 @@ describe('SavedJobsTable', () => {
     expect(within(rows[1]).getAllByText('—').length).toBeGreaterThan(0)
   })
 
-  it('checkbox has an accessible name and reflects applied state', () => {
+  it('applied button has an accessible name and reflects applied state', () => {
     setup([job(), job({ id: 'j2', job_title: 'Designer', application_id: 'a1', application: { id: 'a1', current_status: 'SUBMITTED' } })])
-    expect(screen.getByRole('checkbox', { name: 'Mark Frontend Engineer at Acme as applied' })).not.toBeChecked()
-    expect(screen.getByRole('checkbox', { name: 'Mark Designer at Acme as applied' })).toBeChecked()
+    expect(screen.getByRole('button', { name: 'Mark Frontend Engineer at Acme as applied' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Mark Designer at Acme as applied' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('link', { name: 'Applied' })).toHaveAttribute('href', '/applications/a1')
   })
 
   it('calls onToggleApplied on click', async () => {
     const { props } = setup([job()])
-    await userEvent.click(screen.getByRole('checkbox'))
+    await userEvent.click(screen.getByRole('button', { name: /as applied/ }))
     expect(props.onToggleApplied).toHaveBeenCalledWith(expect.objectContaining({ id: 'j1' }))
   })
 
-  it('disables the checkbox while pending', () => {
+  it('disables the applied button while pending', () => {
     setup([job()], { pendingIds: new Set(['j1']) })
-    expect(screen.getByRole('checkbox')).toBeDisabled()
+    expect(screen.getByRole('button', { name: /as applied/ })).toBeDisabled()
+  })
+
+  it('only unapplied jobs can be selected or dismissed', async () => {
+    const { props } = setup([job(), job({ id: 'j2', job_title: 'Designer', application_id: 'a1', application: { id: 'a1', current_status: 'SUBMITTED' } })])
+    expect(screen.queryByRole('checkbox', { name: 'Select Designer at Acme' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Dismiss Designer at Acme' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select Frontend Engineer at Acme' }))
+    expect(props.onToggleSelect).toHaveBeenCalledWith('j1')
+    await userEvent.click(screen.getByRole('button', { name: 'Dismiss Frontend Engineer at Acme' }))
+    expect(props.onDismiss).toHaveBeenCalledWith(expect.objectContaining({ id: 'j1' }))
+  })
+
+  it('select-all is indeterminate when only some rows are selected', () => {
+    setup([job(), job({ id: 'j2', job_title: 'Designer' })], { selectedIds: new Set(['j1']) })
+    const all = screen.getByRole('checkbox', { name: 'Select all unapplied jobs on this page' }) as HTMLInputElement
+    expect(all.indeterminate).toBe(true)
+    expect(all).not.toBeChecked()
   })
 
   it('does not link unsafe job URLs', () => {
