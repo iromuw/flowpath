@@ -34,5 +34,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.svg$|.*\\.png$|.*\\.ico$).*)'],
+  // Public files must skip the auth redirect: crawlers, the PWA install and Speed Insights' /_vercel beacon fetch them signed out.
+  matcher: [
+    '/((?!_next/static|_next/image|_vercel|favicon.ico|robots.txt|manifest.webmanifest|sw.js|.*\\.svg$|.*\\.png$|.*\\.ico$).*)',
+  ],
 }
