@@ -34,8 +34,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Public files must skip the auth redirect: crawlers, the PWA install and Speed Insights' /_vercel beacon fetch them signed out.
+  // Public files must skip the auth redirect: crawlers, the PWA install and Speed Insights' /_vercel beacon
+  // and the Sentry tunnel (/monitoring) fetch them signed out.
   matcher: [
-    '/((?!_next/static|_next/image|_vercel|favicon.ico|robots.txt|manifest.webmanifest|sw.js|.*\\.svg$|.*\\.png$|.*\\.ico$).*)',
+    '/((?!_next/static|_next/image|_vercel|monitoring|favicon.ico|robots.txt|manifest.webmanifest|sw.js|.*\\.svg$|.*\\.png$|.*\\.ico$).*)',
   ],
 }
