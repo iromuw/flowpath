@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist } from 'next/font/google'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Providers } from './components/Providers'
 import { RegisterSW } from './components/RegisterSW'
 import './globals.css'
@@ -14,8 +15,10 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Flowpath',
+  title: { default: 'Flowpath', template: '%s · Flowpath' },
   description: 'Track your job applications in one place',
+  // Private by default: every page is behind sign-in except the ones that opt back in (see app/login/layout.tsx).
+  robots: { index: false, follow: false },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -39,6 +42,7 @@ export default function RootLayout({
         </a>
         <Providers>{children}</Providers>
         <RegisterSW />
+        <SpeedInsights />
       </body>
     </html>
   )

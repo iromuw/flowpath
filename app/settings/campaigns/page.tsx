@@ -1,9 +1,12 @@
+import type { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
 import { CampaignsBoardClient } from './CampaignsBoardClient'
 import type { Campaign } from '@/lib/types'
+
+export const metadata: Metadata = { title: 'Campaigns' }
 
 export default async function CampaignsPage({
   searchParams,
