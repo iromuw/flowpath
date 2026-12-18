@@ -78,6 +78,9 @@ test('public files skip the sign-in redirect and only /login is indexable', asyn
     const res = await request.get(path, { maxRedirects: 0 })
     expect(res.status(), path).toBe(200)
   }
+  // The Sentry tunnel must accept signed-out POSTs (it rejects bad envelopes itself, but never redirects).
+  const tunnel = await request.post('/monitoring', { data: 'not-an-envelope', maxRedirects: 0 })
+  expect(tunnel.status()).not.toBe(307)
 
   await page.goto('/login')
   await expect(page).toHaveTitle('Sign in · Flowpath')
