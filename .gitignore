@@ -49,3 +49,8 @@ AGENTS.md
 .claude/
 
 notion-import.csv
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/

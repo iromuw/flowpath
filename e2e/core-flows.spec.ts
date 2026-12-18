@@ -1,0 +1,90 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// Seeded by scripts/seed-demo.ts (local databases only).
+const EMAIL = 'demo@flowpath.app'
+const PASSWORD = 'demo1234'
+
+async function signIn(page: Page) {
+  await page.goto('/login')
+  await page.getByLabel('Email').fill(EMAIL)
+  await page.getByLabel('Password').fill(PASSWORD)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await expect(page).toHaveURL('/')
+}
+
+test('signs in and lands on the dashboard; protected pages redirect when signed out', async ({ page }) => {
+  await page.goto('/applications')
+  await expect(page).toHaveURL('/login')
+
+  await signIn(page)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('rejects a wrong password', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByLabel('Email').fill(EMAIL)
+  await page.getByLabel('Password').fill('wrong-password')
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page).toHaveURL('/login')
+})
+
+test('adds an application and shows it in the list', async ({ page }) => {
+  const title = `E2E Engineer ${Date.now()}`
+  await signIn(page)
+  await page.goto('/applications')
+
+  await page.getByRole('button', { name: 'Log application' }).click()
+  const dialog = page.getByRole('dialog', { name: 'New Application' })
+  await dialog.getByLabel('Job Title *').fill(title)
+  await dialog.getByLabel('Company *').fill('Playwright Pty Ltd')
+  await dialog.getByLabel('Location *').fill('Sydney, NSW')
+  await dialog.getByRole('button', { name: 'Add Application' }).click()
+
+  await expect(dialog).toBeHidden()
+  await expect(page.getByText(title)).toBeVisible()
+})
+
+test('changes an application status and records it in the history', async ({ page }) => {
+  await signIn(page)
+  const res = await page.request.post('/api/applications', {
+    data: {
+      job_title: `E2E Status ${Date.now()}`,
+      company: 'Playwright Pty Ltd',
+      location: 'Remote',
+      submitted_date: new Date().toISOString(),
+      job_type: 'FULL_TIME',
+      work_mode: 'REMOTE',
+    },
+  })
+  expect(res.status()).toBe(201)
+  const { id } = await res.json()
+
+  await page.goto(`/applications/${id}`)
+  await page.getByLabel('New Status').selectOption({ label: '1st Round' })
+  await page.getByRole('button', { name: 'Update', exact: true }).click()
+
+  await expect
+    .poll(async () => (await (await page.request.get(`/api/applications/${id}`)).json()).current_status)
+    .toBe('FIRST_ROUND')
+  const history = (await (await page.request.get(`/api/applications/${id}`)).json()).status_history
+  expect(history.map((h: { status: string }) => h.status)).toEqual(
+    expect.arrayContaining(['SUBMITTED', 'FIRST_ROUND']),
+  )
+})
+
+test('public files skip the sign-in redirect and only /login is indexable', async ({ page, request }) => {
+  for (const path of ['/robots.txt', '/manifest.webmanifest', '/sw.js']) {
+    const res = await request.get(path, { maxRedirects: 0 })
+    expect(res.status(), path).toBe(200)
+  }
+
+  await page.goto('/login')
+  await expect(page).toHaveTitle('Sign in · Flowpath')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow')
+
+  await signIn(page)
+  await page.goto('/applications')
+  await expect(page).toHaveTitle('Applications · Flowpath')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
+})
