@@ -119,7 +119,8 @@ Copy `.env.example` to `.env.local` and fill in values. Names and purpose only:
 | `NEXTAUTH_URL` | Public base URL of the app (used by NextAuth and in reset links) |
 | `CRON_SECRET` | Bearer token that Vercel Cron sends to `/api/cron/*` |
 | `JOB_RADAR_SECRET` | Bearer token for the job-radar ingest API (`/api/ingest/saved-jobs`) |
-| `JOB_RADAR_USER_EMAIL` | Account that ingested jobs are saved to |
+| `JOB_RADAR_USER_EMAIL` | Account that ingested jobs and agent-logged applications are saved to |
+| `AGENT_API_SECRET` | Bearer token for the AI-agent ingest API (`/api/ingest/applications`), which logs a submitted application |
 | `PASSWORD_RESET_TELEGRAM_BOT_TOKEN` | Telegram bot that delivers password-reset links |
 | `PASSWORD_RESET_TELEGRAM_CHAT_ID` | Telegram chat that receives the reset links |
 | `TARGET_USER_EMAIL` | Only for `npm run import:csv`: account the CSV is imported into |
