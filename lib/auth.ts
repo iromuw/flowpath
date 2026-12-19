@@ -31,17 +31,23 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async signIn({ user }) {
       if (user.id) {
-        const count = await prisma.campaign.count({ where: { user_id: user.id } })
-        if (count === 0) {
-          await prisma.campaign.create({
-            data: {
-              name: 'My first job search',
-              started_at: new Date(),
-              is_active: true,
-              user_id: user.id,
-            },
-          })
-        }
+        const userId = user.id
+        await prisma.$transaction(async (tx) => {
+          // Serialize per user: concurrent first sign-ins would otherwise all count 0 and each create a campaign.
+          // The lock is released when the transaction ends.
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))`
+          const count = await tx.campaign.count({ where: { user_id: userId } })
+          if (count === 0) {
+            await tx.campaign.create({
+              data: {
+                name: 'My first job search',
+                started_at: new Date(),
+                is_active: true,
+                user_id: userId,
+              },
+            })
+          }
+        })
       }
       return true
     },
