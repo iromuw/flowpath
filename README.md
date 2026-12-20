@@ -46,6 +46,12 @@ Flowpath is organized around three activities that make a job search actually wo
 
 **Saved Jobs** — capture opportunities before you apply. Research, compare, and decide with full context intact — not just a URL you'll forget about.
 
+**MCP server** — ask an AI assistant about your search ("which applications have had no reply?", "which saved jobs scored 80 or more?"). A read-only [Model Context Protocol](https://modelcontextprotocol.io) server exposes three tools, `list_applications`, `get_application` and `list_saved_jobs`, scoped to one account. It runs locally over stdio:
+
+```bash
+claude mcp add flowpath --scope user -- npm --prefix /path/to/flowpath run --silent mcp
+```
+
 ---
 
 ## Preview
@@ -119,7 +125,7 @@ Copy `.env.example` to `.env.local` and fill in values. Names and purpose only:
 | `NEXTAUTH_URL` | Public base URL of the app (used by NextAuth and in reset links) |
 | `CRON_SECRET` | Bearer token that Vercel Cron sends to `/api/cron/*` |
 | `JOB_RADAR_SECRET` | Bearer token for the job-radar ingest API (`/api/ingest/saved-jobs`) |
-| `JOB_RADAR_USER_EMAIL` | Account that ingested jobs and agent-logged applications are saved to |
+| `JOB_RADAR_USER_EMAIL` | Account that ingested jobs and agent-logged applications are saved to, and whose data the MCP server reads |
 | `AGENT_API_SECRET` | Bearer token for the AI-agent ingest API (`/api/ingest/applications`), which logs a submitted application |
 | `PASSWORD_RESET_TELEGRAM_BOT_TOKEN` | Telegram bot that delivers password-reset links |
 | `PASSWORD_RESET_TELEGRAM_CHAT_ID` | Telegram chat that receives the reset links |
