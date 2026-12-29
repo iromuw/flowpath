@@ -63,6 +63,8 @@ beforeEach(() => {
     return { ok: applyStatus < 400, status: applyStatus, json: async () => ({}) }
   })
   vi.stubGlobal('fetch', fetchMock)
+  // Next syncs useSearchParams with the native History API; mirror that here.
+  vi.spyOn(window.history, 'replaceState').mockImplementation((_state, _title, url) => nav.router.replace(String(url)))
 })
 
 const applyCalls = (method: string) => fetchMock.mock.calls.filter(([, init]) => init?.method === method)

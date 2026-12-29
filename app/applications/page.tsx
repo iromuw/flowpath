@@ -83,7 +83,8 @@ function ApplicationsContent() {
       params.set('sortOrder', updates.sortOrder)
       params.set('page', '1')
     }
-    router.replace(`/applications?${params.toString()}`)
+    // Not router.replace: after a hard load with a query string, Next 16.2.4 keeps navigating to the old query.
+    window.history.replaceState(null, '', `/applications?${params.toString()}`)
   }
 
   const filteredApps = applications
