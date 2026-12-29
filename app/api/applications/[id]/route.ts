@@ -39,7 +39,7 @@ export async function PATCH(
   const { id } = await ctx.params
   try {
     const body = await request.json()
-    const { current_status, status_note, platform_id, submitted_date, ...rest } = body
+    const { current_status, status_note, platform_id, submitted_date, followed_up, ...rest } = body
 
     const existing = await prisma.application.findUnique({
       where: { id, user_id: session.user.id },
@@ -64,6 +64,10 @@ export async function PATCH(
               note: status_note,
             },
           },
+        }),
+        // Same status, new entry: restarts the waiting days and the 30-day auto-close clock.
+        ...(followed_up === true && !statusChanged && {
+          status_history: { create: { status: existing.current_status, note: 'Followed up' } },
         }),
       },
       include: {

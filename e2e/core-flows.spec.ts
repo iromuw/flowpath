@@ -124,3 +124,26 @@ test('applications filters work after loading a URL with a query string', async 
   await expect(page).toHaveURL(/filter=OFFER/)
   await expect(page.getByLabel('Filter by status')).toHaveValue('OFFER')
 })
+
+test('drags a saved job to Applied on the dashboard and it stays there', async ({ page }) => {
+  const title = `E2E Board ${Date.now()}`
+  await signIn(page)
+  const res = await page.request.post('/api/saved-jobs', {
+    data: { job_title: title, company: 'Playwright Pty Ltd', job_type: 'FULL_TIME', work_mode: 'REMOTE' },
+  })
+  expect(res.status()).toBe(201)
+
+  await page.goto('/')
+  const applied = page.getByRole('region', { name: 'Applied' })
+  const card = page.getByRole('region', { name: 'Saved' }).getByRole('listitem').filter({ hasText: title })
+  const from = (await card.boundingBox())!
+  const to = (await applied.boundingBox())!
+  await page.mouse.move(from.x + 20, from.y + 45)
+  await page.mouse.down()
+  await page.mouse.move(to.x + to.width / 2, to.y + 80, { steps: 10 })
+  await page.mouse.up()
+
+  await expect(page.getByText(`Marked ${title} as applied`)).toBeVisible()
+  await page.reload()
+  await expect(applied.getByRole('button', { name: title, exact: true })).toBeVisible()
+})

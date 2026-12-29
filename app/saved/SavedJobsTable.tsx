@@ -2,11 +2,9 @@
 
 import Link from 'next/link'
 import type { SavedJob } from '@/lib/types'
+import { safeUrl } from '@/lib/safeUrl'
 
 export const PAGE_SIZE_OPTIONS = [10, 20, 30, 50]
-
-// Only link http(s) URLs: job_url can be typed by hand in SaveJobModal, so never render e.g. javascript: links.
-const safeUrl = (url: string | null) => (url && /^https?:\/\//i.test(url) ? url : null)
 
 const TH = 'text-left text-[11px] font-medium text-[#3F786C] px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)]'
 const PAGER_BTN =
