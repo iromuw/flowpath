@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useId } from 'react'
-import Link from 'next/link'
 import { useDialog } from '@/app/hooks/useDialog'
 import { Application, WORK_MODE_LABELS } from '@/lib/types'
 import { StatusBadge } from './StatusBadge'
@@ -17,7 +16,6 @@ const FILTERS: { key: DashboardFilter; label: string; dotColor: string }[] = [
   { key: 'UNSUCCESSFUL', label: 'Unsuccessful', dotColor: '#A8004F' },
 ]
 
-const DASHBOARD_SIZE = 10
 const PAGE_SIZE_OPTIONS = [10, 20, 30, 50]
 
 interface ApplicationTableProps {
@@ -25,7 +23,6 @@ interface ApplicationTableProps {
   filter: DashboardFilter
   onFilterChange: (f: DashboardFilter) => void
   onRowClick: (id: string) => void
-  showAll?: boolean
   title?: string
   currentPage?: number
   onPageChange?: (page: number) => void
@@ -47,8 +44,7 @@ export function ApplicationTable({
   filter,
   onFilterChange,
   onRowClick,
-  showAll = false,
-  title = 'Recent applications',
+  title = 'Applications',
   currentPage: controlledPage,
   onPageChange,
   currentPageSize: controlledPageSize,
@@ -63,7 +59,7 @@ export function ApplicationTable({
   onSortOrderChange,
   onClearAll,
 }: ApplicationTableProps) {
-  const isControlled = showAll && controlledPage !== undefined && onPageChange !== undefined
+  const isControlled = controlledPage !== undefined && onPageChange !== undefined
 
   const [localPage, setLocalPage] = useState(1)
   const [localPageSize, setLocalPageSize] = useState(10)
@@ -88,18 +84,9 @@ export function ApplicationTable({
     if (!isControlled) setLocalPage(1)
   }, [filter, localPageSize, isControlled])
 
-  let visible: Application[]
-  let hasMore = false
-  let totalPages = 1
-
-  if (!showAll) {
-    visible = applications.slice(0, DASHBOARD_SIZE)
-    hasMore = applications.length > DASHBOARD_SIZE
-  } else {
-    totalPages = Math.max(1, Math.ceil(applications.length / pageSize))
-    const start = (currentPage - 1) * pageSize
-    visible = applications.slice(start, start + pageSize)
-  }
+  const totalPages = Math.max(1, Math.ceil(applications.length / pageSize))
+  const start = (currentPage - 1) * pageSize
+  const visible = applications.slice(start, start + pageSize)
 
   const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1)
     .filter((p) => p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1)
@@ -116,28 +103,8 @@ export function ApplicationTable({
     onClearAll?.()
   }
 
-  // Column visibility: Platform hidden on tablet for showAll (Applications page),
-  // but visible on tablet for dashboard mode.
-  const platformColClass = showAll ? 'hidden lg:table-cell' : 'hidden md:table-cell'
-
   const inputClass =
     'w-full px-3 py-2 text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-[#E6F4F1] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors'
-
-  const filterPills = FILTERS.map((f) => (
-    <button
-      key={f.key}
-      onClick={() => onFilterChange(f.key)}
-      type="button"
-      aria-pressed={filter === f.key}
-      className={`text-[11px] px-2.5 py-1 rounded-full border transition-colors whitespace-nowrap ${
-        filter === f.key
-          ? 'text-white bg-[#0B7D59] border-transparent'
-          : 'border-[rgba(26,101,90,0.15)] text-[#3F786C] bg-transparent hover:bg-[#E6F4F1]'
-      }`}
-    >
-      {f.label}
-    </button>
-  ))
 
   return (
     <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] overflow-hidden hover:border-[rgba(26,101,90,0.30)] transition-colors">
@@ -145,272 +112,265 @@ export function ApplicationTable({
       {/* Title row */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 px-4 py-3 border-b border-[rgba(26,101,90,0.15)]">
         <h2 className="text-sm font-medium text-[#1A2520]">{title}</h2>
-        {!showAll && (
-          <div className="flex gap-1.5 flex-wrap">{filterPills}</div>
-        )}
       </div>
 
       {/* Unified filter bar — Applications page, desktop */}
-      {showAll && (
-        <>
-          {/* Mobile: search + filter icon */}
-          <div className="md:hidden px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)] bg-[#FAFCFC] flex items-center gap-2">
-            <div className="relative flex-1">
-              <svg aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M9.5 9.5L12.5 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
-              <input
-                aria-label="Search applications"
-                type="text"
-                placeholder="Search job title, company…"
-                value={search}
-                onChange={(e) => onSearchChange?.(e.target.value)}
-                className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder:text-[#51736E] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
-              />
-            </div>
-            <button
-              onClick={() => setFilterSheetOpen(true)}
-              type="button"
-              aria-haspopup="dialog"
-              aria-label={activeSheetFilterCount > 0 ? `Filters, ${activeSheetFilterCount} active` : 'Filters'}
-              className={`flex-shrink-0 p-2 rounded-lg border transition-colors relative ${
-                activeSheetFilterCount > 0
-                  ? 'border-[#0FA878] text-[#0B7D59] bg-[#E6F4F1]'
-                  : 'border-[rgba(26,101,90,0.15)] text-[#3F786C]'
-              }`}
-            >
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-              {activeSheetFilterCount > 0 && (
-                <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#0B7D59] text-white text-[9px] font-bold flex items-center justify-center">
-                  {activeSheetFilterCount}
-                </span>
-              )}
-            </button>
+      {/* Mobile: search + filter icon */}
+      <div className="md:hidden px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)] bg-[#FAFCFC] flex items-center gap-2">
+        <div className="relative flex-1">
+          <svg aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.4" />
+            <path d="M9.5 9.5L12.5 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          </svg>
+          <input
+            aria-label="Search applications"
+            type="text"
+            placeholder="Search job title, company…"
+            value={search}
+            onChange={(e) => onSearchChange?.(e.target.value)}
+            className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder:text-[#51736E] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
+          />
+        </div>
+        <button
+          onClick={() => setFilterSheetOpen(true)}
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={activeSheetFilterCount > 0 ? `Filters, ${activeSheetFilterCount} active` : 'Filters'}
+          className={`flex-shrink-0 p-2 rounded-lg border transition-colors relative ${
+            activeSheetFilterCount > 0
+              ? 'border-[#0FA878] text-[#0B7D59] bg-[#E6F4F1]'
+              : 'border-[rgba(26,101,90,0.15)] text-[#3F786C]'
+          }`}
+        >
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+          {activeSheetFilterCount > 0 && (
+            <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#0B7D59] text-white text-[9px] font-bold flex items-center justify-center">
+              {activeSheetFilterCount}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* Tablet+: full filter bar */}
+      <div className="hidden md:block px-4 py-3 border-b border-[rgba(26,101,90,0.15)] bg-[#FAFCFC]">
+        <div className="flex items-center gap-2.5 flex-wrap">
+
+          {/* Keyword search */}
+          <div className="relative flex-1 min-w-[200px]">
+            <svg aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M9.5 9.5L12.5 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+            <input
+              aria-label="Search applications"
+              type="text"
+              placeholder="Search by job title, company or location…"
+              value={search}
+              onChange={(e) => onSearchChange?.(e.target.value)}
+              className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder:text-[#51736E] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
+            />
           </div>
 
-          {/* Tablet+: full filter bar */}
-          <div className="hidden md:block px-4 py-3 border-b border-[rgba(26,101,90,0.15)] bg-[#FAFCFC]">
-            <div className="flex items-center gap-2.5 flex-wrap">
+          {/* Date range */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <div className="relative">
+              <svg aria-hidden="true" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <rect x="1" y="2.5" width="11" height="9.5" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
+                <path d="M1 5.5h11" stroke="currentColor" strokeWidth="1.3" />
+                <path d="M4 1v3M9 1v3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+              <input
+                aria-label="Applied from"
+                type="date"
+                value={dateFrom}
+                onChange={(e) => onDateFromChange?.(e.target.value)}
+                className="pl-[30px] pr-2 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] transition-colors cursor-pointer"
+              />
+            </div>
+            <span aria-hidden="true" className="text-xs text-[#51736E]">—</span>
+            <input
+              aria-label="Applied to"
+              type="date"
+              value={dateTo}
+              onChange={(e) => onDateToChange?.(e.target.value)}
+              className="px-2 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] transition-colors cursor-pointer"
+            />
+          </div>
 
-              {/* Keyword search */}
-              <div className="relative flex-1 min-w-[200px]">
-                <svg aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.4" />
-                  <path d="M9.5 9.5L12.5 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-                </svg>
-                <input
-                  aria-label="Search applications"
-                  type="text"
-                  placeholder="Search by job title, company or location…"
-                  value={search}
-                  onChange={(e) => onSearchChange?.(e.target.value)}
-                  className="w-full pl-9 pr-3 py-[7px] text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] placeholder:text-[#51736E] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent transition-colors"
-                />
+          {/* Status filter */}
+          <div className="relative shrink-0">
+            <div
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full pointer-events-none"
+              style={{ backgroundColor: FILTERS.find((f) => f.key === filter)?.dotColor ?? '#0FA878' }}
+            />
+            <select
+              aria-label="Filter by status"
+              value={filter}
+              onChange={(e) => onFilterChange(e.target.value as DashboardFilter)}
+              className="pl-7 pr-6 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
+            >
+              {FILTERS.map((f) => (
+                <option key={f.key} value={f.key}>{f.label}</option>
+              ))}
+            </select>
+            <svg aria-hidden="true" className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+
+          {/* Sort order */}
+          <div className="relative shrink-0">
+            <svg aria-hidden="true" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 3.5h9M3 6.5h7M4.5 9.5h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+            </svg>
+            <select
+              aria-label="Sort order"
+              value={sortOrder}
+              onChange={(e) => onSortOrderChange?.(e.target.value as SortOrder)}
+              className="pl-7 pr-6 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
+            >
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+            <svg aria-hidden="true" className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
+              <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+
+          {/* Clear all */}
+          {hasActiveFilter && (
+            <button
+              type="button"
+              onClick={clearAll}
+              className="shrink-0 text-xs text-[#3F786C] hover:text-[#1A2520] transition-colors whitespace-nowrap"
+            >
+              Clear all
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Mobile filter bottom sheet */}
+      {filterSheetOpen && (
+        <div className="fixed inset-0 z-[60] md:hidden flex flex-col justify-end">
+          <div
+            role="presentation"
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setFilterSheetOpen(false)}
+          />
+          <div
+            ref={filterSheetRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${uid}-filters-title`}
+            tabIndex={-1}
+            className="relative bg-white rounded-t-2xl shadow-xl"
+          >
+            <div className="p-5 pb-8 space-y-4">
+              {/* Header */}
+              <div className="flex items-center justify-between">
+                <h2 id={`${uid}-filters-title`} className="text-sm font-semibold text-[#1A2520]">Filters</h2>
+                <button
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={() => setFilterSheetOpen(false)}
+                  className="w-7 h-7 flex items-center justify-center rounded-full text-[#51736E] hover:text-[#1A2520] transition-colors"
+                >
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                </button>
               </div>
 
               {/* Date range */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <div className="relative">
-                  <svg aria-hidden="true" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="13" height="13" viewBox="0 0 13 13" fill="none">
-                    <rect x="1" y="2.5" width="11" height="9.5" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
-                    <path d="M1 5.5h11" stroke="currentColor" strokeWidth="1.3" />
-                    <path d="M4 1v3M9 1v3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                  </svg>
+              <div role="group" aria-labelledby={`${uid}-date-range`}>
+                <span className="text-xs font-medium text-[#3F786C] block mb-1.5" id={`${uid}-date-range`}>Date range</span>
+                <div className="flex items-center gap-2">
                   <input
                     aria-label="Applied from"
                     type="date"
                     value={dateFrom}
                     onChange={(e) => onDateFromChange?.(e.target.value)}
-                    className="pl-[30px] pr-2 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] transition-colors cursor-pointer"
+                    className={`flex-1 ${inputClass}`}
+                  />
+                  <span aria-hidden="true" className="text-xs text-[#51736E] flex-shrink-0">—</span>
+                  <input
+                    aria-label="Applied to"
+                    type="date"
+                    value={dateTo}
+                    onChange={(e) => onDateToChange?.(e.target.value)}
+                    className={`flex-1 ${inputClass}`}
                   />
                 </div>
-                <span aria-hidden="true" className="text-xs text-[#51736E]">—</span>
-                <input
-                  aria-label="Applied to"
-                  type="date"
-                  value={dateTo}
-                  onChange={(e) => onDateToChange?.(e.target.value)}
-                  className="px-2 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] transition-colors cursor-pointer"
-                />
               </div>
 
-              {/* Status filter */}
-              <div className="relative shrink-0">
-                <div
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full pointer-events-none"
-                  style={{ backgroundColor: FILTERS.find((f) => f.key === filter)?.dotColor ?? '#0FA878' }}
-                />
-                <select
-                  aria-label="Filter by status"
-                  value={filter}
-                  onChange={(e) => onFilterChange(e.target.value as DashboardFilter)}
-                  className="pl-7 pr-6 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
-                >
-                  {FILTERS.map((f) => (
-                    <option key={f.key} value={f.key}>{f.label}</option>
-                  ))}
-                </select>
-                <svg aria-hidden="true" className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-
-              {/* Sort order */}
-              <div className="relative shrink-0">
-                <svg aria-hidden="true" className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#51736E] pointer-events-none" width="13" height="13" viewBox="0 0 13 13" fill="none">
-                  <path d="M2 3.5h9M3 6.5h7M4.5 9.5h4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                </svg>
-                <select
-                  aria-label="Sort order"
-                  value={sortOrder}
-                  onChange={(e) => onSortOrderChange?.(e.target.value as SortOrder)}
-                  className="pl-7 pr-6 py-[7px] text-xs border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
-                >
-                  <option value="newest">Newest first</option>
-                  <option value="oldest">Oldest first</option>
-                </select>
-                <svg aria-hidden="true" className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-
-              {/* Clear all */}
-              {hasActiveFilter && (
-                <button
-                  type="button"
-                  onClick={clearAll}
-                  className="shrink-0 text-xs text-[#3F786C] hover:text-[#1A2520] transition-colors whitespace-nowrap"
-                >
-                  Clear all
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Mobile filter bottom sheet */}
-          {filterSheetOpen && (
-            <div className="fixed inset-0 z-[60] md:hidden flex flex-col justify-end">
-              <div
-                role="presentation"
-                className="absolute inset-0 bg-black/40"
-                onClick={() => setFilterSheetOpen(false)}
-              />
-              <div
-                ref={filterSheetRef}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={`${uid}-filters-title`}
-                tabIndex={-1}
-                className="relative bg-white rounded-t-2xl shadow-xl"
-              >
-                <div className="p-5 pb-8 space-y-4">
-                  {/* Header */}
-                  <div className="flex items-center justify-between">
-                    <h2 id={`${uid}-filters-title`} className="text-sm font-semibold text-[#1A2520]">Filters</h2>
-                    <button
-                      type="button"
-                      aria-label="Close filters"
-                      onClick={() => setFilterSheetOpen(false)}
-                      className="w-7 h-7 flex items-center justify-center rounded-full text-[#51736E] hover:text-[#1A2520] transition-colors"
-                    >
-                      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none">
-                        <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                      </svg>
-                    </button>
-                  </div>
-
-                  {/* Date range */}
-                  <div role="group" aria-labelledby={`${uid}-date-range`}>
-                    <span className="text-xs font-medium text-[#3F786C] block mb-1.5" id={`${uid}-date-range`}>Date range</span>
-                    <div className="flex items-center gap-2">
-                      <input
-                        aria-label="Applied from"
-                        type="date"
-                        value={dateFrom}
-                        onChange={(e) => onDateFromChange?.(e.target.value)}
-                        className={`flex-1 ${inputClass}`}
-                      />
-                      <span aria-hidden="true" className="text-xs text-[#51736E] flex-shrink-0">—</span>
-                      <input
-                        aria-label="Applied to"
-                        type="date"
-                        value={dateTo}
-                        onChange={(e) => onDateToChange?.(e.target.value)}
-                        className={`flex-1 ${inputClass}`}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Status */}
-                  <div>
-                    <label htmlFor={`${uid}-sheet-status`} className="text-xs font-medium text-[#3F786C] block mb-1.5">Status</label>
-                    <div className="relative">
-                      <div
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full pointer-events-none"
-                        style={{ backgroundColor: FILTERS.find((f) => f.key === filter)?.dotColor ?? '#0FA878' }}
-                      />
-                      <select
-                        id={`${uid}-sheet-status`}
-                        value={filter}
-                        onChange={(e) => onFilterChange(e.target.value as DashboardFilter)}
-                        className="w-full pl-7 pr-8 py-2 text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
-                      >
-                        {FILTERS.map((f) => (
-                          <option key={f.key} value={f.key}>{f.label}</option>
-                        ))}
-                      </select>
-                      <svg aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                        <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Sort */}
-                  <div>
-                    <label htmlFor={`${uid}-sheet-sort`} className="text-xs font-medium text-[#3F786C] block mb-1.5">Sort by</label>
-                    <div className="relative">
-                      <select
-                        id={`${uid}-sheet-sort`}
-                        value={sortOrder}
-                        onChange={(e) => onSortOrderChange?.(e.target.value as SortOrder)}
-                        className="w-full px-3 py-2 text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
-                      >
-                        <option value="newest">Newest first</option>
-                        <option value="oldest">Oldest first</option>
-                      </select>
-                      <svg aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
-                        <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="flex gap-2 pt-1">
-                    {hasActiveFilter && (
-                      <button
-                        type="button"
-                        onClick={() => { clearAll(); setFilterSheetOpen(false) }}
-                        className="flex-1 py-2.5 text-sm text-[#3F786C] border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
-                      >
-                        Clear all
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setFilterSheetOpen(false)}
-                      className="flex-1 py-2.5 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors"
-                    >
-                      Done
-                    </button>
-                  </div>
+              {/* Status */}
+              <div>
+                <label htmlFor={`${uid}-sheet-status`} className="text-xs font-medium text-[#3F786C] block mb-1.5">Status</label>
+                <div className="relative">
+                  <div
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full pointer-events-none"
+                    style={{ backgroundColor: FILTERS.find((f) => f.key === filter)?.dotColor ?? '#0FA878' }}
+                  />
+                  <select
+                    id={`${uid}-sheet-status`}
+                    value={filter}
+                    onChange={(e) => onFilterChange(e.target.value as DashboardFilter)}
+                    className="w-full pl-7 pr-8 py-2 text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
+                  >
+                    {FILTERS.map((f) => (
+                      <option key={f.key} value={f.key}>{f.label}</option>
+                    ))}
+                  </select>
+                  <svg aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </div>
               </div>
+
+              {/* Sort */}
+              <div>
+                <label htmlFor={`${uid}-sheet-sort`} className="text-xs font-medium text-[#3F786C] block mb-1.5">Sort by</label>
+                <div className="relative">
+                  <select
+                    id={`${uid}-sheet-sort`}
+                    value={sortOrder}
+                    onChange={(e) => onSortOrderChange?.(e.target.value as SortOrder)}
+                    className="w-full px-3 py-2 text-sm border border-[rgba(26,101,90,0.15)] rounded-lg text-[#1A2520] bg-white focus:outline-none focus:border-[#0FA878] appearance-none cursor-pointer transition-colors"
+                  >
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                  </select>
+                  <svg aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#51736E]" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M2 4l3 3 3-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex gap-2 pt-1">
+                {hasActiveFilter && (
+                  <button
+                    type="button"
+                    onClick={() => { clearAll(); setFilterSheetOpen(false) }}
+                    className="flex-1 py-2.5 text-sm text-[#3F786C] border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
+                  >
+                    Clear all
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setFilterSheetOpen(false)}
+                  className="flex-1 py-2.5 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors"
+                >
+                  Done
+                </button>
+              </div>
             </div>
-          )}
-        </>
+          </div>
+        </div>
       )}
 
       {visible.length === 0 ? (
@@ -431,7 +391,7 @@ export function ApplicationTable({
                 <th className="hidden md:table-cell w-[16%] lg:w-[14%] text-left text-[11px] font-medium text-[#3F786C] px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)]">
                   Location
                 </th>
-                <th className={`${platformColClass} w-[10%] text-left text-[11px] font-medium text-[#3F786C] px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)]`}>
+                <th className="hidden lg:table-cell w-[10%] text-left text-[11px] font-medium text-[#3F786C] px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)]">
                   Platform
                 </th>
                 <th className="w-[10%] text-left text-[11px] font-medium text-[#3F786C] px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)]">
@@ -464,7 +424,7 @@ export function ApplicationTable({
                   <td className="hidden md:table-cell px-4 py-3 text-sm text-[#3F786C] overflow-hidden text-ellipsis whitespace-nowrap">
                     {app.location ?? '—'}
                   </td>
-                  <td className={`${platformColClass} px-4 py-3`}>
+                  <td className="hidden lg:table-cell px-4 py-3">
                     <span className="text-sm text-[#3F786C]">
                       {app.platform?.name ?? '—'}
                     </span>
@@ -490,20 +450,8 @@ export function ApplicationTable({
         </div>
       )}
 
-      {/* Dashboard "View all" footer */}
-      {!showAll && hasMore && (
-        <div className="px-4 py-2.5 border-t border-[rgba(26,101,90,0.15)] flex justify-end">
-          <Link
-            href="/applications"
-            className="text-xs text-[#3F786C] hover:text-[#1A2520] transition-colors"
-          >
-            View all →
-          </Link>
-        </div>
-      )}
-
       {/* Pagination footer */}
-      {showAll && applications.length > 0 && (
+      {applications.length > 0 && (
         <div className="px-4 py-3 border-t border-[rgba(26,101,90,0.15)] flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-[#3F786C]">
             <span>Show</span>

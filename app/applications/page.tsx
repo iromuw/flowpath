@@ -142,7 +142,6 @@ function ApplicationsContent() {
             filter={filter}
             onFilterChange={(f) => updateUrl({ filter: f })}
             onRowClick={setSelectedId}
-            showAll
             title="Applications"
             currentPage={currentPage}
             onPageChange={(p) => updateUrl({ page: p })}
