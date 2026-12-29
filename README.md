@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" alt="" width="96">
+
 # Flowpath
 
 > Track less. Move forward faster.
@@ -28,9 +30,9 @@ A purpose-built tool changes that. When the structure is designed around the wor
 
 Flowpath is organized around three activities that make a job search actually work:
 
-- **Track** — every application, status, contact, and deadline in one place. No more reconstructing history from your inbox.
+- **Track** — every application, status change, and note in one place. No more reconstructing history from your inbox.
 - **Analyze** — understand what's working: which channels are converting, which roles you're getting traction in, which stages you're dropping off at. Search strategy should be data-driven.
-- **Plan** — use what you know to decide where to focus next. Upcoming deadlines and momentum indicators keep you moving intentionally.
+- **Plan** — use what you know to decide where to focus next. The dashboard board puts the next jobs to apply to beside the applications that need a follow-up.
 
 **On the name:** "Flow" is the psychological state of focused, forward progress — when you're not fighting your tools or second-guessing your process. "Path" means direction and intentionality — knowing where you're headed and why. Together, Flowpath describes exactly what the product tries to produce: a job search that feels purposeful instead of chaotic.
 
@@ -38,11 +40,11 @@ Flowpath is organized around three activities that make a job search actually wo
 
 ## Features
 
-**Dashboard** — your job search at a glance. Status overview, recent activity, upcoming deadlines, and momentum indicators. You always know where you stand without digging through records.
+**Dashboard** — a board for the two things that move a search forward: applying to the next job and following up on the last ones. Your five best saved jobs, ranked by match score and then by newest, sit beside the Applied, Interviewing, and Offer columns. Drag a card or use its menu to change its status. Applications with no update for 14 days are flagged for follow-up, and from day 25 the card counts down to the automatic close at 30 days.
 
-**Applications** — a structured tracker that goes beyond a spreadsheet. Log roles, stages, contacts, notes, and follow-up dates. Filter and sort to surface exactly what needs attention right now.
+**Applications** — a structured tracker that goes beyond a spreadsheet. Log roles, stages, and notes, with a history of every status change. Filter and sort to surface exactly what needs attention right now.
 
-**Analytics** — turn your search history into insight. See application volume over time, stage conversion rates, response rates by channel, and where you're spending effort vs. getting results.
+**Analytics** — turn your search history into insight. See application volume over time, stage conversion rates, results by platform, and where you're spending effort vs. getting results.
 
 **Saved Jobs** — capture opportunities before you apply. Research, compare, and decide with full context intact — not just a URL you'll forget about.
 
@@ -56,12 +58,17 @@ claude mcp add flowpath --scope user -- npm --prefix /path/to/flowpath run --sil
 
 ## Preview
 
-![Flowpath Dashboard](public/banner.png)
-![Flowpath Concept Sheet](public/flowpath-concept-sheet.svg)
+The screens show sample data.
+
+![Flowpath brand preview: logo, product mockups and color palette](public/banner.png)
+![Flowpath concept sheet: logo variations, app icon, palette and typography](public/flowpath-concept-sheet.png)
 
 ---
 
 ## Design Decisions
+
+**Why this logo**
+The Interlock mark is two intersecting shapes that read as an F and a P. The overlap stands for connection and continuous flow, and the forward lean for progress. It is plain geometry, so it stays recognizable from a 16px favicon up to a full logo.
 
 **Why this UI**
 The interface is intentionally minimal. Job searching is already mentally taxing; the tool should reduce cognitive load, not add to it. No dashboards cluttered with metrics you don't need, no settings pages with 40 toggles. Everything is structured around the workflow itself.
@@ -84,8 +91,8 @@ The name carries two meanings: Flow (the psychological state of focused, effortl
 | Auth | NextAuth (credentials provider) |
 | Charts | Recharts |
 | Scheduled jobs | Vercel Cron (no-reply auto-marking, database keep-alive) |
-| Testing | Vitest, React Testing Library, axe (vitest-axe) |
-| CI | GitHub Actions: lint, typecheck, tests, build |
+| Testing | Vitest, React Testing Library, axe (vitest-axe), Playwright |
+| CI | GitHub Actions: lint, typecheck, unit and e2e tests, build |
 | Deployment | Vercel |
 
 ---
@@ -94,7 +101,7 @@ The name carries two meanings: Flow (the psychological state of focused, effortl
 
 - Email parsing to auto-log application confirmations and interview invites
 - Smarter analytics: predicted response rates, best days to apply, role fit scoring
-- Reminder system with nudges for follow-ups and stale applications
+- Interview dates and reminders
 - AI-generated weekly search summaries
 
 ---
@@ -140,6 +147,18 @@ npm test            # run the suite once (Vitest)
 npm run test:watch  # re-run on file changes
 npm run lint        # ESLint, including the jsx-a11y recommended rules
 npm run typecheck   # generate Next route types, then tsc --noEmit
+npm run test:e2e    # Playwright, needs the local Postgres below
 ```
 
-Tests need no database or network: Prisma is mocked in the API route tests, and component tests run in jsdom with React Testing Library. Dialog and navigation tests also run axe accessibility checks. CI runs lint, typecheck, tests and a production build on every pull request.
+Unit tests need no database or network: Prisma is mocked in the API route tests, and component tests run in jsdom with React Testing Library. Dialog and navigation tests also run axe accessibility checks.
+
+End-to-end tests build and run the app against a throwaway local Postgres, and refuse any database that isn't local:
+
+```bash
+npx playwright install chromium   # first time only
+docker run -d --rm --name flowpath-e2e -p 5433:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=flowpath_e2e postgres:16
+npm run test:e2e
+docker stop flowpath-e2e
+```
+
+CI runs lint, typecheck, unit tests, e2e tests and a production build on every pull request.

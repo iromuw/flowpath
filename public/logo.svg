@@ -1,21 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Flowpath">
-  <title>Flowpath</title>
-
-  <!-- Rounded square background -->
-  <rect width="200" height="200" rx="36" fill="#0D2B24"/>
-
-  <!--
-    Proportions matched to reference:
-    - Top arm: narrow rectangle, diagonal cut at bottom-right (small cut angle)
-    - Gap between top arm and mid section
-    - Lower block: left vertical stem + mid arm parallelogram as one connected L-shape
-    - Mid arm arrow points right with steeper diagonal
-  -->
-
-  <!-- Top arm: narrow trapezoid, right side cuts down-left gently -->
-  <polygon points="30,30 172,30 172,74 100,74" fill="#1D9E75"/>
-
-  <!-- Lower block -->
- <polygon points="30,174 30,84 172,84 120,130 90,130 90,174" fill="#1D9E75"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" role="img" aria-label="Flowpath Interlock">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#C4F6EB"/><stop offset="1" stop-color="#65D4C2"/></linearGradient>
+<linearGradient id="fold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#83E8D8"/><stop offset=".55" stop-color="#299F92"/><stop offset="1" stop-color="#07534F"/></linearGradient>
+<linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#70DDC9"/><stop offset="1" stop-color="#168B80"/></linearGradient>
+</defs>
+<path fill="url(#tail)" d="M132 155H209L166 222Q151 242 128 242H85Z"/>
+<path fill="url(#fold)" d="M86 77H174L132 155H12Z"/>
+<path fill="url(#top)" d="M86 77L141 19Q151 8 169 8H304L254 64Q243 77 224 77Z"/>
+<path fill="url(#fold)" d="M132 155Q172 145 208 107Q226 90 243 90H322Q334 90 326 102L284 143Q272 155 255 155Z"/>
+<path fill="url(#top)" d="M209 155L247 99Q253 90 266 90H322Q334 90 326 102L284 143Q272 155 255 155Z"/>
 </svg>
