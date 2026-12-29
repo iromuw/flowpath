@@ -40,7 +40,7 @@ export default function LoginPage() {
     <main id="main-content" className="min-h-screen bg-[#F5F2EE] flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl border border-[rgba(26,101,90,0.15)] p-8 w-full max-w-sm shadow-sm">
         <div className="flex justify-center mb-6">
-          <Image src="/logo.svg" alt="Flowpath" width={40} height={40} style={{ height: '40px', width: 'auto' }} />
+          <Image src="/favicon.svg" alt="Flowpath" width={40} height={40} style={{ height: '40px', width: 'auto' }} />
         </div>
         <h1 className="text-xl font-semibold text-[#1A2520] text-center mb-1">Sign in to Flowpath</h1>
         <p className="text-sm text-[#3F786C] text-center mb-7">Track your job applications</p>
