@@ -55,7 +55,8 @@ function SavedJobsContent() {
   function updateUrl(updates: { filter?: Filter; page?: number; pageSize?: number }) {
     const params = new URLSearchParams(searchParams.toString())
     for (const [k, v] of Object.entries(updates)) params.set(k, String(v))
-    router.replace(`/saved?${params.toString()}`)
+    // Not router.replace: after a hard load with a query string, Next 16.2.4 keeps navigating to the old query.
+    window.history.replaceState(null, '', `/saved?${params.toString()}`)
     // Selection is per view: changing filter or page starts fresh so nothing hidden stays selected.
     setSelectedIds(new Set())
   }

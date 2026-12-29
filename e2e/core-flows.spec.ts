@@ -91,3 +91,36 @@ test('public files skip the sign-in redirect and only /login is indexable', asyn
   await expect(page).toHaveTitle('Applications · Flowpath')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
 })
+
+// Regression: opening a URL that already had a query string left every filter and page-size control dead.
+// The bug only appears once the sidebar links have been prefetched, hence the networkidle waits.
+test('saved jobs filters and page size work after loading a URL with a query string', async ({ page }) => {
+  await signIn(page)
+  const res = await page.request.post('/api/saved-jobs', {
+    data: { job_title: `E2E Saved ${Date.now()}`, company: 'Playwright Pty Ltd', job_type: 'FULL_TIME', work_mode: 'REMOTE' },
+  })
+  expect(res.status()).toBe(201)
+
+  await page.goto('/saved?filter=ALL&page=1', { waitUntil: 'networkidle' })
+  await page.getByLabel('Saved jobs per page').selectOption('20')
+  await expect(page).toHaveURL(/pageSize=20/)
+  await expect(page.getByLabel('Saved jobs per page')).toHaveValue('20')
+
+  const applied = page.getByRole('group', { name: 'Filter saved jobs' }).getByRole('button', { name: /^Applied/ })
+  await applied.click()
+  await expect(page).toHaveURL(/filter=APPLIED/)
+  await expect(applied).toHaveAttribute('aria-pressed', 'true')
+})
+
+// Uses controls that render even with no applications; page size goes through the same updateUrl.
+test('applications filters work after loading a URL with a query string', async ({ page }) => {
+  await signIn(page)
+  await page.goto('/applications?page=1&pageSize=10', { waitUntil: 'networkidle' })
+  await page.getByLabel('Sort order').selectOption('oldest')
+  await expect(page).toHaveURL(/sortOrder=oldest/)
+  await expect(page.getByLabel('Sort order')).toHaveValue('oldest')
+
+  await page.getByLabel('Filter by status').selectOption('OFFER')
+  await expect(page).toHaveURL(/filter=OFFER/)
+  await expect(page.getByLabel('Filter by status')).toHaveValue('OFFER')
+})
