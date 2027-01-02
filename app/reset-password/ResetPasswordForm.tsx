@@ -4,7 +4,7 @@ import { useId, useState } from 'react'
 import Link from 'next/link'
 
 const inputClass =
-  'w-full px-3 py-2.5 text-sm rounded-lg border border-[rgba(26,101,90,0.20)] bg-white text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:border-[#0FA878] focus:ring-1 focus:ring-[#0FA878]'
+  'w-full px-3 py-2.5 text-sm rounded-lg border border-line bg-white text-ink placeholder:text-ink-faint focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand'
 
 export function ResetPasswordForm({ token }: { token: string }) {
   const [error, setError] = useState('')
@@ -39,10 +39,10 @@ export function ResetPasswordForm({ token }: { token: string }) {
   if (done) {
     return (
       <div className="text-center">
-        <p className="text-sm text-[#3F786C] mb-5">Your password has been updated.</p>
+        <p className="text-sm text-ink-muted mb-5">Your password has been updated.</p>
         <Link
           href="/login"
-          className="inline-block w-full py-2.5 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors"
+          className="inline-block w-full py-2.5 text-sm font-medium text-white bg-brand-strong rounded-lg hover:bg-brand-strong-hover transition-colors"
         >
           Sign in
         </Link>
@@ -52,9 +52,9 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   if (!token) {
     return (
-      <p className="text-sm text-center text-[#3F786C]">
+      <p className="text-sm text-center text-ink-muted">
         This link is missing its token.{' '}
-        <Link href="/forgot-password" className="text-[#0B7D59] hover:underline">
+        <Link href="/forgot-password" className="text-brand-strong hover:underline">
           Request a new one
         </Link>
       </p>
@@ -64,13 +64,13 @@ export function ResetPasswordForm({ token }: { token: string }) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div>
-        <label htmlFor="password" className="block text-xs font-medium text-[#1A2520] mb-1.5">
+        <label htmlFor="password" className="block text-xs font-medium text-ink mb-1.5">
           New password
         </label>
         <input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" className={inputClass} />
       </div>
       <div>
-        <label htmlFor="confirm" className="block text-xs font-medium text-[#1A2520] mb-1.5">
+        <label htmlFor="confirm" className="block text-xs font-medium text-ink mb-1.5">
           Repeat new password
         </label>
         <input
@@ -85,11 +85,11 @@ export function ResetPasswordForm({ token }: { token: string }) {
           className={inputClass}
         />
       </div>
-      {error && <p id={`${uid}-error`} role="alert" className="text-xs text-[#C0392B] text-center -mt-1">{error}</p>}
+      {error && <p id={`${uid}-error`} role="alert" className="text-xs text-danger text-center -mt-1">{error}</p>}
       <button
         type="submit"
         disabled={loading}
-        className="mt-1 w-full py-2.5 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="mt-1 w-full py-2.5 text-sm font-medium text-white bg-brand-strong rounded-lg hover:bg-brand-strong-hover transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {loading ? 'Saving…' : 'Update password'}
       </button>

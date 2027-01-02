@@ -6,12 +6,12 @@ interface PlatformTableProps {
 
 export function PlatformTable({ data }: PlatformTableProps) {
   return (
-    <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] overflow-hidden hover:border-[rgba(26,101,90,0.30)] transition-colors">
-      <div className="px-4 py-3 border-b border-[rgba(26,101,90,0.15)]">
-        <h2 className="text-sm font-medium text-[#1A2520]">Platform performance</h2>
+    <div className="bg-white rounded-xl border border-line overflow-hidden hover:border-line-strong transition-colors">
+      <div className="px-4 py-3 border-b border-line">
+        <h2 className="text-sm font-medium text-ink">Platform performance</h2>
       </div>
       {data.length === 0 ? (
-        <p className="px-4 py-8 text-sm text-[#3F786C] text-center">No data yet.</p>
+        <p className="px-4 py-8 text-sm text-ink-muted text-center">No data yet.</p>
       ) : (
         <div className="overflow-x-auto">
         <table className="w-full min-w-[480px] table-fixed border-collapse">
@@ -22,12 +22,12 @@ export function PlatformTable({ data }: PlatformTableProps) {
             <col style={{ width: '18%' }} />
             <col style={{ width: '18%' }} />
           </colgroup>
-          <thead className="bg-[#E6F4F1]">
+          <thead className="bg-subtle">
             <tr>
               {['Platform', 'Applied', 'Interviews', 'Offers', 'Response rate'].map((h) => (
                 <th
                   key={h}
-                  className="text-left text-[11px] font-medium text-[#3F786C] px-4 py-2.5 border-b border-[rgba(26,101,90,0.15)]"
+                  className="text-left text-[11px] font-medium text-ink-muted px-4 py-2.5 border-b border-line"
                 >
                   {h}
                 </th>
@@ -38,20 +38,20 @@ export function PlatformTable({ data }: PlatformTableProps) {
             {data.map((row) => (
               <tr
                 key={row.platform_id ?? row.label}
-                className="border-b border-[rgba(26,101,90,0.15)] last:border-b-0 hover:bg-[#E6F4F1] transition-colors"
+                className="border-b border-line last:border-b-0 hover:bg-subtle transition-colors"
               >
-                <td className="px-4 py-3 text-sm font-medium text-[#1A2520]">{row.label}</td>
-                <td className="px-4 py-3 text-sm text-[#3F786C]">{row.total}</td>
-                <td className="px-4 py-3 text-sm text-[#3F786C]">{row.interviews}</td>
-                <td className="px-4 py-3 text-sm text-[#3F786C]">{row.offers}</td>
+                <td className="px-4 py-3 text-sm font-medium text-ink">{row.label}</td>
+                <td className="px-4 py-3 text-sm text-ink-muted">{row.total}</td>
+                <td className="px-4 py-3 text-sm text-ink-muted">{row.interviews}</td>
+                <td className="px-4 py-3 text-sm text-ink-muted">{row.offers}</td>
                 <td className="px-4 py-3">
                   <span
                     className={`text-xs font-medium ${
                       row.responseRate >= 50
-                        ? 'text-[#0B7D59]'
+                        ? 'text-brand-strong'
                         : row.responseRate >= 20
-                        ? 'text-[#967110]'
-                        : 'text-[#51736E]'
+                        ? 'text-warning'
+                        : 'text-ink-faint'
                     }`}
                   >
                     {row.responseRate}%

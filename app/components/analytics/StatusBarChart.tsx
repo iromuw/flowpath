@@ -13,17 +13,17 @@ import {
 import { ApplicationStatus, STATUS_LABELS } from '@/lib/types'
 
 const STATUS_BAR_COLORS: Record<ApplicationStatus, string> = {
-  SUBMITTED: '#0A66C2',
-  APPLICATION_VIEWED: '#D4A04A',
-  PRE_SCREENING: '#9B6EE0',
-  FIRST_ROUND: '#E0784A',
-  SECOND_ROUND: '#E0784A',
-  FINAL_ROUND: '#D4A04A',
-  OFFER: '#0FA878',
-  NO_REPLY: '#51736E',
-  WITHDRAWN: '#D6006E',
-  UNSUCCESSFUL: '#D6006E',
-  JOB_CLOSED: '#7B8FA3',
+  SUBMITTED: 'var(--color-status-applied)',
+  APPLICATION_VIEWED: 'var(--color-status-viewed)',
+  PRE_SCREENING: 'var(--color-status-screening)',
+  FIRST_ROUND: 'var(--color-status-interview)',
+  SECOND_ROUND: 'var(--color-status-interview)',
+  FINAL_ROUND: 'var(--color-status-interview)',
+  OFFER: 'var(--color-status-offer)',
+  NO_REPLY: 'var(--color-status-no-reply)',
+  WITHDRAWN: 'var(--color-status-rejected)',
+  UNSUCCESSFUL: 'var(--color-status-rejected)',
+  JOB_CLOSED: 'var(--color-status-closed)',
 }
 
 interface StatusBarChartProps {
@@ -42,10 +42,10 @@ export function StatusBarChart({ byStatus }: StatusBarChartProps) {
     }))
 
   return (
-    <div className="bg-white rounded-xl border border-[rgba(26,101,90,0.15)] p-4 hover:border-[rgba(26,101,90,0.30)] transition-colors">
+    <div className="bg-white rounded-xl border border-line p-4 hover:border-line-strong transition-colors">
       <div className="mb-4">
-        <h2 className="text-sm font-medium text-[#1A2520]">Status breakdown</h2>
-        <p className="text-xs text-[#3F786C] mt-0.5">Applications per status</p>
+        <h2 className="text-sm font-medium text-ink">Status breakdown</h2>
+        <p className="text-xs text-ink-muted mt-0.5">Applications per status</p>
       </div>
       {/* Text alternative for screen readers. */}
       <ul className="sr-only">
@@ -59,11 +59,11 @@ export function StatusBarChart({ byStatus }: StatusBarChartProps) {
           data={data}
           margin={{ top: 0, right: 24, left: 8, bottom: 0 }}
         >
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(26,101,90,0.15)" horizontal={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--color-line)" horizontal={false} />
           <XAxis
             type="number"
             allowDecimals={false}
-            tick={{ fontSize: 11, fill: '#3F786C' }}
+            tick={{ fontSize: 11, fill: 'var(--color-ink-muted)' }}
             tickLine={false}
             axisLine={false}
           />
@@ -71,19 +71,19 @@ export function StatusBarChart({ byStatus }: StatusBarChartProps) {
             type="category"
             dataKey="name"
             width={84}
-            tick={{ fontSize: 11, fill: '#3F786C' }}
+            tick={{ fontSize: 11, fill: 'var(--color-ink-muted)' }}
             tickLine={false}
             axisLine={false}
           />
           <Tooltip
             contentStyle={{
               background: '#fff',
-              border: '1px solid rgba(26,101,90,0.15)',
+              border: '1px solid var(--color-line)',
               borderRadius: '8px',
               fontSize: '12px',
             }}
-            labelStyle={{ color: '#1A2520', fontWeight: 500 }}
-            cursor={{ fill: '#E6F4F1' }}
+            labelStyle={{ color: 'var(--color-ink)', fontWeight: 500 }}
+            cursor={{ fill: 'var(--color-subtle)' }}
           />
           <Bar dataKey="count" name="Applications" radius={[0, 4, 4, 0]}>
             {data.map((entry) => (

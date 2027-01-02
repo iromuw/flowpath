@@ -43,17 +43,17 @@ export function CampaignSelector() {
     <div ref={ref} className="relative w-full flex-shrink-0 px-2">
       {/* Collapsed md view: just a status dot */}
       <div className="w-9 h-9 flex items-center justify-center lg:hidden mx-auto">
-        <span className="w-2 h-2 rounded-full bg-[#0FA878]" />
+        <span className="w-2 h-2 rounded-full bg-brand-light" />
       </div>
 
       {/* Expanded lg view: full selector button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="hidden lg:flex w-full items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[rgba(255,255,255,0.08)] hover:bg-[rgba(255,255,255,0.11)] border border-[rgba(255,255,255,0.12)] transition-colors text-left cursor-pointer"
+        className="hidden lg:flex w-full items-center gap-2.5 px-3 py-2.5 rounded-lg bg-white/8 hover:bg-white/11 border border-white/12 transition-colors text-left cursor-pointer"
       >
-        <span className="w-2 h-2 rounded-full bg-[#0FA878] flex-shrink-0" />
+        <span className="w-2 h-2 rounded-full bg-brand-light flex-shrink-0" />
         <div className="flex-1 min-w-0">
-          <p className="text-[10px] font-semibold text-white/40 uppercase tracking-wider leading-none mb-0.5">
+          <p className="text-[10px] font-semibold text-white/70 uppercase tracking-wider leading-none mb-0.5">
             Campaign
           </p>
           <p className="text-sm font-medium text-white truncate leading-tight">
@@ -69,7 +69,7 @@ export function CampaignSelector() {
 
       {/* Dropdown */}
       {open && (
-        <div className="hidden lg:block absolute left-2 right-2 top-full mt-1.5 z-50 rounded-lg bg-[#1f3830] border border-[rgba(255,255,255,0.12)] shadow-2xl overflow-hidden">
+        <div className="hidden lg:block absolute left-2 right-2 top-full mt-1.5 z-50 rounded-lg bg-sidebar-raised border border-white/12 shadow-2xl overflow-hidden">
           <div className="py-1">
             {campaigns.map((campaign) => {
               const isSelected = campaign.id === activeCampaign.id
@@ -80,31 +80,31 @@ export function CampaignSelector() {
                     setActiveCampaign(campaign)
                     setOpen(false)
                   }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-[rgba(255,255,255,0.06)] transition-colors text-left cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-white/6 transition-colors text-left cursor-pointer"
                 >
                   <span
                     className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                      campaign.is_active ? 'bg-[#0FA878]' : 'bg-white/25'
+                      campaign.is_active ? 'bg-brand-light' : 'bg-white/25'
                     }`}
                   />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-white leading-tight">{campaign.name}</p>
-                    <p className="text-xs text-white/40 leading-tight mt-0.5">
+                    <p className="text-xs text-white/70 leading-tight mt-0.5">
                       {formatDateRange(campaign)}
                     </p>
                   </div>
-                  {isSelected && <Check size={14} className="text-[#0FA878] flex-shrink-0" />}
+                  {isSelected && <Check size={14} className="text-brand-light flex-shrink-0" />}
                 </button>
               )
             })}
           </div>
-          <div className="border-t border-[rgba(255,255,255,0.10)]">
+          <div className="border-t border-white/10">
             <button
               onClick={() => {
                 router.push('/settings/campaigns?new=1')
                 setOpen(false)
               }}
-              className="w-full flex items-center gap-2 px-3 py-2.5 text-white/50 hover:bg-[rgba(255,255,255,0.06)] hover:text-white/80 transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2.5 text-white/70 hover:bg-white/6 hover:text-white/80 transition-colors cursor-pointer"
             >
               <Plus size={14} className="flex-shrink-0" />
               <span className="text-sm">New campaign</span>
@@ -114,7 +114,7 @@ export function CampaignSelector() {
                 router.push('/settings/campaigns')
                 setOpen(false)
               }}
-              className="w-full flex items-center gap-2 px-3 py-2.5 text-white/50 hover:bg-[rgba(255,255,255,0.06)] hover:text-white/80 transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2.5 text-white/70 hover:bg-white/6 hover:text-white/80 transition-colors cursor-pointer"
             >
               <Settings size={14} className="flex-shrink-0" />
               <span className="text-sm">Manage campaigns</span>

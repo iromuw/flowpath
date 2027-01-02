@@ -38,13 +38,13 @@ export function Modal({
         className={`bg-white rounded-2xl shadow-2xl w-full ${maxWidth}${scrollable ? ' flex flex-col max-h-[90vh]' : ''}`}
       >
         {/* Header */}
-        <div className={`flex items-center justify-between px-6 py-4 border-b border-[rgba(26,101,90,0.15)]${scrollable ? ' flex-shrink-0' : ''}`}>
-          <h2 id={`${id}-title`} className="text-sm font-semibold text-[#1A2520]">{title}</h2>
+        <div className={`flex items-center justify-between px-6 py-4 border-b border-line${scrollable ? ' flex-shrink-0' : ''}`}>
+          <h2 id={`${id}-title`} className="text-sm font-semibold text-ink">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-7 h-7 flex items-center justify-center rounded-lg text-[#51736E] hover:text-[#1A2520] hover:bg-[#F1F3F4] transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center rounded-lg text-ink-faint hover:text-ink hover:bg-surface-hover transition-colors cursor-pointer"
           >
             <X size={14} aria-hidden="true" />
           </button>
@@ -57,7 +57,7 @@ export function Modal({
 
         {/* Footer */}
         {footer && (
-          <div className={`flex items-center justify-end gap-3 px-6 pt-4 pb-5 border-t border-[rgba(26,101,90,0.15)]${scrollable ? ' flex-shrink-0' : ''}`}>
+          <div className={`flex items-center justify-end gap-3 px-6 pt-4 pb-5 border-t border-line${scrollable ? ' flex-shrink-0' : ''}`}>
             {footer}
           </div>
         )}
