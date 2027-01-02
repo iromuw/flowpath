@@ -24,17 +24,19 @@ describe('board rules', () => {
       OFFER: 'OFFER',
       NO_REPLY: 'CLOSED',
       WITHDRAWN: 'CLOSED',
-      UNSUCCESSFUL: 'CLOSED',
+      UNSUCCESSFUL: 'UNSUCCESSFUL',
       JOB_CLOSED: 'CLOSED',
     })
   })
 
-  it('orders waiting columns longest first and offers most recent first', () => {
+  it('orders waiting columns longest first, offers and unsuccessful most recent first', () => {
     const g = groupApplications([
       app('a', 'SUBMITTED', 2), app('b', 'APPLICATION_VIEWED', 9), app('c', 'OFFER', 5), app('d', 'OFFER', 1),
+      app('e', 'UNSUCCESSFUL', 8), app('f', 'UNSUCCESSFUL', 3),
     ])
     expect(g.APPLIED.map((a) => a.id)).toEqual(['b', 'a'])
     expect(g.OFFER.map((a) => a.id)).toEqual(['d', 'c'])
+    expect(g.UNSUCCESSFUL.map((a) => a.id)).toEqual(['f', 'e'])
   })
 
   it('counts whole days from the latest history entry, else from the submitted date', () => {
@@ -57,5 +59,8 @@ describe('board rules', () => {
     expect(dropStatus('INTERVIEWING', 'OFFER')).toBe('OFFER')
     expect(dropStatus('OFFER', 'APPLIED')).toBe('SUBMITTED')
     expect(dropStatus('INTERVIEWING', 'INTERVIEWING')).toBeNull()
+    expect(dropStatus('SAVED', 'UNSUCCESSFUL')).toBeNull()
+    expect(dropStatus('INTERVIEWING', 'UNSUCCESSFUL')).toBe('UNSUCCESSFUL')
+    expect(dropStatus('UNSUCCESSFUL', 'INTERVIEWING')).toBe('FIRST_ROUND')
   })
 })

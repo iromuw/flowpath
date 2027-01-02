@@ -71,8 +71,18 @@ describe('Dashboard board', () => {
     expect(applied[0]).toHaveTextContent('Follow up')
     expect(column('Interviewing').getByRole('listitem')).toHaveTextContent('Auto-closes in 4 days')
     expect(screen.queryByText('App x')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Closed 1/ })).toHaveAttribute('href', '/applications')
+    expect(screen.getByRole('link', { name: /Other closed 1/ })).toHaveAttribute('href', '/applications')
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('shows the five latest unsuccessful applications without waiting labels', async () => {
+    apps = [1, 2, 3, 4, 5, 40].map((d) => app(`u${d}`, 'UNSUCCESSFUL', d))
+    await open()
+    const cards = column('Unsuccessful').getAllByRole('listitem')
+    expect(cards).toHaveLength(5)
+    expect(cards[0]).toHaveTextContent('App u1')
+    expect(column('Unsuccessful').queryByText(/Waiting|Auto-closes|Followed up/)).not.toBeInTheDocument()
+    expect(column('Unsuccessful').getByRole('link', { name: /View all 6/ })).toHaveAttribute('href', '/applications?filter=UNSUCCESSFUL')
   })
 
   it('waits for the campaign before loading applications', () => {

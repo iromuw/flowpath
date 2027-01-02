@@ -1,6 +1,6 @@
 import type { Application, ApplicationStatus } from './types'
 
-export type BoardColumn = 'APPLIED' | 'INTERVIEWING' | 'OFFER'
+export type BoardColumn = 'APPLIED' | 'INTERVIEWING' | 'OFFER' | 'UNSUCCESSFUL'
 
 const DAY_MS = 86_400_000
 const FOLLOW_UP_DAYS = 14
@@ -18,20 +18,21 @@ const COLUMN_BY_STATUS: Record<ApplicationStatus, BoardColumn | 'CLOSED'> = {
   OFFER: 'OFFER',
   NO_REPLY: 'CLOSED',
   WITHDRAWN: 'CLOSED',
-  UNSUCCESSFUL: 'CLOSED',
+  UNSUCCESSFUL: 'UNSUCCESSFUL',
   JOB_CLOSED: 'CLOSED',
 }
 
 export const columnOf = (status: ApplicationStatus) => COLUMN_BY_STATUS[status]
 
 // The auto-close job counts from the latest history entry, so the board does too.
-const lastUpdate = (app: Application) =>
+export const lastUpdate = (app: Application) =>
   new Date(app.status_history[0]?.changed_at ?? app.submitted_date).getTime()
 
 export function groupApplications(apps: Application[]) {
-  const groups: Record<BoardColumn | 'CLOSED', Application[]> = { APPLIED: [], INTERVIEWING: [], OFFER: [], CLOSED: [] }
+  const groups: Record<BoardColumn | 'CLOSED', Application[]> = { APPLIED: [], INTERVIEWING: [], OFFER: [], UNSUCCESSFUL: [], CLOSED: [] }
   for (const app of [...apps].sort((a, b) => lastUpdate(a) - lastUpdate(b))) groups[columnOf(app.current_status)].push(app)
   groups.OFFER.reverse()
+  groups.UNSUCCESSFUL.reverse()
   return groups
 }
 
@@ -50,6 +51,7 @@ const DROP_STATUS: Record<BoardColumn, ApplicationStatus> = {
   APPLIED: 'SUBMITTED',
   INTERVIEWING: 'FIRST_ROUND',
   OFFER: 'OFFER',
+  UNSUCCESSFUL: 'UNSUCCESSFUL',
 }
 
 // The status a drop would set, or null if the card can't go there.
