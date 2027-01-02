@@ -61,7 +61,8 @@ UI text is in English, like the rest of the app. The stat cards, donut chart, pl
 | Applied | Submitted, Viewed | Waiting longest first |
 | Interviewing | Pre-Screening, 1st, 2nd, Final Round | Waiting longest first |
 | Offer | Offer | Most recently updated first |
-| Closed | No Reply, Unsuccessful, Withdrawn, Job Closed | Collapsed row below the board: the count, with a link to `/applications` |
+| Unsuccessful | Unsuccessful. Latest 5 only, with a link to the filtered list | Most recently updated first |
+| Other closed | No Reply, Withdrawn, Job Closed | Collapsed row below the board: the count, with a link to `/applications` |
 
 The Saved order is what `GET /api/saved-jobs` already returns, so the board and the Saved Jobs page always agree.
 
@@ -77,7 +78,7 @@ Applications come from the active campaign. Saved jobs do not belong to a campai
 - A status menu on every card offers all statuses, including the closed ones.
 - `Followed up` records a follow-up.
 
-**Offer:** the same, without waiting days or `Followed up`.
+**Offer and Unsuccessful:** the same, without waiting days or `Followed up`. Unsuccessful also shows the date it was last updated.
 
 ## Waiting days and follow-up
 
@@ -91,11 +92,11 @@ An application logged late counts from the day it was logged, not the day it was
 
 ## Dragging
 
-- Saved to Applied: same as the `Mark applied` button. Saved cannot be dropped on Interviewing or Offer.
-- Applied, Interviewing and Offer: cards move freely between the three. Dropping sets Submitted, 1st Round or Offer; use the status menu for a more exact status.
+- Saved to Applied: same as the `Mark applied` button. Saved cannot be dropped on any other column.
+- Applied, Interviewing, Offer and Unsuccessful: cards move freely between the four. Dropping sets Submitted, 1st Round, Offer or Unsuccessful; use the status menu for a more exact status.
 - Dropping on the same column does nothing, so a Final Round card is never reset by accident.
 - Nothing can be dropped on Saved, because un-applying deletes the application and its history.
-- Closed is not a drop target. Closing needs a reason, so it uses the status menu.
+- Other closed is not a drop target. Those statuses use the status menu.
 - Dragging is mouse only. On touch and keyboard, the buttons and status menu do everything dragging does, and touch scrolling keeps working.
 
 ## Feedback and errors
@@ -132,4 +133,4 @@ An application logged late counts from the day it was logged, not the day it was
 1. Saved sorts by score first, and the saved date only breaks ties. A new 72 stays below an older 80.
 2. Dropping on Interviewing sets 1st Round.
 3. The thresholds are 14 and 25 days.
-4. Closed shows only a count and a link, not the cards.
+4. Closed shows only a count and a link, not the cards. Changed on 2027-01-02: the owner asked for an Unsuccessful column; the other closed statuses still show only a count.

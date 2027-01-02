@@ -14,20 +14,25 @@ import {
   type DragEndEvent,
 } from '@dnd-kit/core'
 import { ALL_STATUSES, STATUS_LABELS, type Application, type ApplicationStatus, type SavedJob } from '@/lib/types'
-import { columnOf, daysWaiting, dropStatus, groupApplications, waitingLabel, type BoardColumn } from '@/lib/board'
+import { columnOf, daysWaiting, dropStatus, groupApplications, lastUpdate, waitingLabel, type BoardColumn } from '@/lib/board'
 import { safeUrl } from '@/lib/safeUrl'
 
-const SAVED_LIMIT = 5
+// Saved and Unsuccessful can grow long, so they show the top few and link to the rest.
+const SHORT_LIST = 5
 const BTN =
   'px-2 py-1 text-[11px] font-medium rounded-lg border border-[rgba(26,101,90,0.3)] text-[#3F786C] bg-white hover:bg-[#E6F4F1] transition-colors disabled:opacity-60 disabled:cursor-wait'
 const COLUMNS: { key: BoardColumn; title: string; empty?: string }[] = [
   { key: 'APPLIED', title: 'Applied', empty: 'Nothing waiting' },
   { key: 'INTERVIEWING', title: 'Interviewing' },
   { key: 'OFFER', title: 'Offer' },
+  { key: 'UNSUCCESSFUL', title: 'Unsuccessful' },
 ]
 
 // The scorer repeats the score at the start of its note; the card already shows it.
 const reason = (notes: string | null) => notes?.replace(/^🎎 Daruma ⭐ \d+\/100( · )?/u, '')
+
+const shortDate = (date: string | number) =>
+  new Date(date).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short' })
 
 // Keeps a press on a control from starting a drag.
 const noDrag = { onMouseDown: (e: React.MouseEvent) => e.stopPropagation() }
@@ -81,7 +86,7 @@ export function Board({ savedJobs, applications, pendingIds, onApply, onDismiss,
             </Link>
           }
         >
-          {savedJobs.slice(0, SAVED_LIMIT).map((job) => (
+          {savedJobs.slice(0, SHORT_LIST).map((job) => (
             <Card key={job.id} id={job.id} item={{ from: 'SAVED', job }} disabled={pendingIds.has(job.id)}>
               <SavedCard job={job} pending={pendingIds.has(job.id)} onApply={onApply} onDismiss={onDismiss} />
             </Card>
@@ -96,8 +101,16 @@ export function Board({ savedJobs, applications, pendingIds, onApply, onDismiss,
             empty={empty}
             dropId={key}
             canDrop={!!dragging && dropStatus(dragging.from, key) !== null}
+            footer={
+              key === 'UNSUCCESSFUL' &&
+              groups[key].length > SHORT_LIST && (
+                <Link href="/applications?filter=UNSUCCESSFUL" className="block pt-3 text-xs text-[#3F786C] hover:text-[#1A2520]">
+                  View all {groups[key].length} →
+                </Link>
+              )
+            }
           >
-            {groups[key].map((app) => (
+            {(key === 'UNSUCCESSFUL' ? groups[key].slice(0, SHORT_LIST) : groups[key]).map((app) => (
               <Card key={app.id} id={app.id} item={{ from: key, app }} disabled={pendingIds.has(app.id)}>
                 <ApplicationCard
                   app={app}
@@ -116,7 +129,7 @@ export function Board({ savedJobs, applications, pendingIds, onApply, onDismiss,
         href="/applications"
         className="inline-block mt-3 px-3 py-2 text-xs text-[#3F786C] bg-white border border-[rgba(26,101,90,0.15)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
       >
-        Closed {groups.CLOSED.length} · View all applications →
+        Other closed {groups.CLOSED.length} · View all applications →
       </Link>
 
       <DragOverlay>
@@ -204,8 +217,7 @@ function SavedCard({ job, pending, onApply, onDismiss }: { job: SavedJob; pendin
         )}
       </div>
       <p className="text-xs text-[#3F786C] truncate">
-        {job.company} · Saved{' '}
-        {new Date(job.created_at).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short' })}
+        {job.company} · {shortDate(job.created_at)}
       </p>
       {note && <p className="mt-1.5 text-xs text-[#51736E] line-clamp-2">{note}</p>}
       <div className="mt-2 flex items-center justify-between" {...noDrag}>
@@ -236,7 +248,8 @@ function ApplicationCard({
   onStatusChange,
   onOpen,
 }: { app: Application; pending: boolean } & Pick<Props, 'onFollowUp' | 'onStatusChange' | 'onOpen'>) {
-  const isOffer = columnOf(app.current_status) === 'OFFER'
+  const column = columnOf(app.current_status)
+  const isWaiting = column === 'APPLIED' || column === 'INTERVIEWING'
   const days = daysWaiting(app)
   const label = waitingLabel(days)
   return (
@@ -249,8 +262,11 @@ function ApplicationCard({
       >
         {app.job_title}
       </button>
-      <p className="text-xs text-[#3F786C] truncate">{app.company}</p>
-      {!isOffer && (
+      <p className="text-xs text-[#3F786C] truncate">
+        {app.company}
+        {column === 'UNSUCCESSFUL' && ` · ${shortDate(lastUpdate(app))}`}
+      </p>
+      {isWaiting && (
         <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#51736E]">
           Waiting {days} day{days === 1 ? '' : 's'}
           {label && (
@@ -278,7 +294,7 @@ function ApplicationCard({
             </option>
           ))}
         </select>
-        {!isOffer && (
+        {isWaiting && (
           <button type="button" disabled={pending} onClick={() => onFollowUp(app)} aria-label={`Record follow-up for ${app.job_title} at ${app.company}`} className={BTN}>
             Followed up
           </button>

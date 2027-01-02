@@ -40,7 +40,7 @@ Flowpath is organized around three activities that make a job search actually wo
 
 ## Features
 
-**Dashboard** — a board for the two things that move a search forward: applying to the next job and following up on the last ones. Your five best saved jobs, ranked by match score and then by newest, sit beside the Applied, Interviewing, and Offer columns. Drag a card or use its menu to change its status. Applications with no update for 14 days are flagged for follow-up, and from day 25 the card counts down to the automatic close at 30 days.
+**Dashboard** — a board for the two things that move a search forward: applying to the next job and following up on the last ones. Your five best saved jobs, ranked by match score and then by newest, sit beside the Applied, Interviewing, Offer, and Unsuccessful columns. Drag a card or use its menu to change its status. Applications with no update for 14 days are flagged for follow-up, and from day 25 the card counts down to the automatic close at 30 days.
 
 **Applications** — a structured tracker that goes beyond a spreadsheet. Log roles, stages, and notes, with a history of every status change. Filter and sort to surface exactly what needs attention right now.
 
