@@ -4,34 +4,57 @@
   --font-sans: var(--font-geist-sans);
 }
 
-:root {
-  /* Primary — Flow Green */
-  --fp-primary:        #0FA878;
-  --fp-primary-hover:  #0D9068;
-  --fp-primary-light:  #1A6B5A;
+/* Colour tokens: the single source for the palette. Each one is a Tailwind utility (`bg-brand`, `text-ink`,
+   `border-line`, `ring-brand/30`) and a CSS variable for charts and inline styles.
+   `static` keeps every variable in the output even when only JS refers to it. */
+@theme static {
+  /* Brand. `brand` is for graphics only (3:1); text and buttons use `brand-strong`; `brand-light` is for the dark sidebar. */
+  --color-brand:              #168B80; /* logo teal */
+  --color-brand-strong:       #286361; /* Petrol Teal */
+  --color-brand-strong-hover: #1F4F4D;
+  --color-brand-light:        #82B3AF; /* Stillwater */
 
-  /* Backgrounds */
-  --fp-bg-page:        #F5F2EE;
-  --fp-bg-surface:     #FFFFFF;
-  --fp-bg-subtle:      #E6F4F1;
-  --fp-bg-dark:        #0D2B24;
-  --fp-bg-dark-raised: #132E27;
+  /* Surfaces */
+  --color-page:           #F7F8F5; /* Porcelain */
+  --color-subtle:         #DCEAE7; /* Mist */
+  --color-field:          color-mix(in srgb, var(--color-subtle) 35%, white); /* form inputs */
+  --color-surface-hover:  #F1F3F4;
+  --color-sidebar:        #0F2E2F; /* Deep Tide */
+  --color-sidebar-raised: #1B3E3F;
 
   /* Text */
-  --fp-text-primary:      #1A2520;
-  --fp-text-secondary:    #3F786C;
-  --fp-text-invert:       #FFFFFF;
-  --fp-text-placeholder:  #51736E;
+  --color-ink:       #0F2E2F; /* Deep Tide */
+  --color-ink-muted: #3B6967;
+  --color-ink-faint: #4C6A68;
 
-  /* Borders */
-  --fp-border:        rgba(26, 101, 90, 0.15);
-  --fp-border-strong: rgba(26, 101, 90, 0.30);
+  /* Borders: Petrol Teal, so they follow the brand */
+  --color-line:        color-mix(in srgb, var(--color-brand-strong) 15%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-brand-strong) 30%, transparent);
 
-  /* Semantic */
-  --fp-success: #0FA878;
-  --fp-warning: #D4A017;
-  --fp-danger:  #C0392B;
-  --fp-info:    #2980B9;
+  /* Feedback */
+  --color-danger:        #C0392B;
+  --color-danger-hover:  #A93226;
+  --color-danger-subtle: #F5E8E8;
+  --color-warning:        #854F0B;
+  --color-warning-subtle: #FAEEDA;
+
+  /* Application statuses, mapped in lib/types.ts. Badge backgrounds are derived, so changing one colour is enough. */
+  --color-status-applied:   #0A66C2;
+  --color-status-viewed:    #854F0B;
+  --color-status-screening: #7B3FAC;
+  --color-status-interview: #A04E22;
+  --color-status-offer:     #08704F;
+  --color-status-no-reply:  #4B676E;
+  --color-status-rejected:  #A8004F;
+  --color-status-closed:    #586475;
+  --color-status-applied-bg:   color-mix(in srgb, var(--color-status-applied) 10%, white);
+  --color-status-viewed-bg:    color-mix(in srgb, var(--color-status-viewed) 10%, white);
+  --color-status-screening-bg: color-mix(in srgb, var(--color-status-screening) 10%, white);
+  --color-status-interview-bg: color-mix(in srgb, var(--color-status-interview) 10%, white);
+  --color-status-offer-bg:     color-mix(in srgb, var(--color-status-offer) 10%, white);
+  --color-status-no-reply-bg:  color-mix(in srgb, var(--color-status-no-reply) 10%, white);
+  --color-status-rejected-bg:  color-mix(in srgb, var(--color-status-rejected) 10%, white);
+  --color-status-closed-bg:    color-mix(in srgb, var(--color-status-closed) 10%, white);
 }
 
 * {
@@ -42,7 +65,7 @@
    and links. Form fields keep their existing focus border/ring. The default colour is >= 3:1 on
    the light surfaces; the dark sidebar sets --fp-focus to the lighter brand green. */
 :where(a, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
-  outline: 2px solid var(--fp-focus, #0B7D59);
+  outline: 2px solid var(--fp-focus, var(--color-brand-strong));
   outline-offset: 2px;
 }
 

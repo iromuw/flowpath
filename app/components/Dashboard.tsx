@@ -169,20 +169,20 @@ export function Dashboard() {
 
   return (
     <PageShell>
-      <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 py-3.5 flex items-center justify-between flex-shrink-0">
+      <div className="bg-white border-b border-line px-6 py-3.5 flex items-center justify-between flex-shrink-0">
         <div>
-          <h1 className="text-base font-medium text-[#1A2520]">
+          <h1 className="text-base font-medium text-ink">
             {getGreeting()} <span aria-hidden="true">👋</span>
           </h1>
           {data && (
-            <p className="text-xs text-[#3F786C]">
+            <p className="text-xs text-ink-muted">
               Applied this week {thisWeek} · Waiting {groups.APPLIED.length} · Interviewing {groups.INTERVIEWING.length}
             </p>
           )}
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
+          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-brand-strong rounded-lg transition-colors hover:bg-brand-strong-hover"
         >
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M7 2v10M2 7h10" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
@@ -204,12 +204,12 @@ export function Dashboard() {
             onOpen={setSelectedId}
           />
         ) : failed ? (
-          <div role="alert" className="flex flex-col items-center gap-3 py-24 text-sm text-[#3F786C]">
+          <div role="alert" className="flex flex-col items-center gap-3 py-24 text-sm text-ink-muted">
             Could not load your board.
             <button
               type="button"
               onClick={() => void load()}
-              className="px-4 py-2 font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
+              className="px-4 py-2 font-medium text-white bg-brand-strong rounded-lg transition-colors hover:bg-brand-strong-hover"
             >
               Try again
             </button>
@@ -219,7 +219,7 @@ export function Dashboard() {
             <div
               role="status"
               aria-label="Loading"
-              className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin"
+              className="w-7 h-7 border-2 border-line border-t-ink-muted rounded-full animate-spin"
             />
           </div>
         )}

@@ -128,20 +128,6 @@ export const STATUS_LABELS: Record<ApplicationStatus, string> = {
   JOB_CLOSED: 'Job Closed',
 }
 
-export const STATUS_COLORS: Record<ApplicationStatus, string> = {
-  SUBMITTED: 'bg-[#E6F4F1] text-[#3F786C]',
-  APPLICATION_VIEWED: 'bg-[#FAEEDA] text-[#854F0B]',
-  PRE_SCREENING: 'bg-[#F0EAFB] text-[#7B3FAC]',
-  FIRST_ROUND: 'bg-[#E6F4F1] text-[#0B7D59]',
-  SECOND_ROUND: 'bg-[#D8F0E5] text-[#1A6B5A]',
-  FINAL_ROUND: 'bg-[#D1ECE0] text-[#0B7555]',
-  OFFER: 'bg-[#E6F4F1] text-[#0B7D59]',
-  NO_REPLY: 'bg-[#F1EFF0] text-[#51736E]',
-  WITHDRAWN: 'bg-[#F5E8E8] text-[#C0392B]',
-  UNSUCCESSFUL: 'bg-[#F5E8E8] text-[#C0392B]',
-  JOB_CLOSED: 'bg-[#EEF0F2] text-[#616E7F]',
-}
-
 export const JOB_TYPE_LABELS: Record<JobType, string> = {
   FULL_TIME: 'Full Time',
   PART_TIME: 'Part Time',
@@ -169,16 +155,17 @@ export const ALL_STATUSES: ApplicationStatus[] = [
   'JOB_CLOSED',
 ]
 
+// Full class names, because Tailwind only generates classes it can find in the source.
 export const STATUS_BADGE_STYLE: Record<ApplicationStatus, string> = {
-  SUBMITTED: 'bg-[#EBF3FB] text-[#0A66C2]',
-  APPLICATION_VIEWED: 'bg-[#FBF4E8] text-[#92681C]',
-  PRE_SCREENING: 'bg-[#F0EAFB] text-[#7B3FAC]',
-  FIRST_ROUND: 'bg-[#FBF0EB] text-[#AC5628]',
-  SECOND_ROUND: 'bg-[#FBF0EB] text-[#AC5628]',
-  FINAL_ROUND: 'bg-[#FBF0EB] text-[#AC5628]',
-  OFFER: 'bg-[#E6F4F1] text-[#0A7A56]',
-  NO_REPLY: 'bg-[#EEF2F3] text-[#55737A]',
-  WITHDRAWN: 'bg-[#FBE8F2] text-[#A8004F]',
-  UNSUCCESSFUL: 'bg-[#FBE8F2] text-[#A8004F]',
-  JOB_CLOSED: 'bg-[#EEF0F2] text-[#616E7F]',
+  SUBMITTED: 'bg-status-applied-bg text-status-applied',
+  APPLICATION_VIEWED: 'bg-status-viewed-bg text-status-viewed',
+  PRE_SCREENING: 'bg-status-screening-bg text-status-screening',
+  FIRST_ROUND: 'bg-status-interview-bg text-status-interview',
+  SECOND_ROUND: 'bg-status-interview-bg text-status-interview',
+  FINAL_ROUND: 'bg-status-interview-bg text-status-interview',
+  OFFER: 'bg-status-offer-bg text-status-offer',
+  NO_REPLY: 'bg-status-no-reply-bg text-status-no-reply',
+  WITHDRAWN: 'bg-status-rejected-bg text-status-rejected',
+  UNSUCCESSFUL: 'bg-status-rejected-bg text-status-rejected',
+  JOB_CLOSED: 'bg-status-closed-bg text-status-closed',
 }

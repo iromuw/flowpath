@@ -58,7 +58,7 @@ export function BottomNav() {
   const pathname = usePathname()
 
   return (
-    <nav aria-label="Main" className="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-[rgba(26,101,90,0.15)] md:hidden">
+    <nav aria-label="Main" className="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-line md:hidden">
       <div className="flex h-16">
         {TABS.map((tab) => {
           const active = tab.exact ? pathname === tab.href : pathname.startsWith(tab.href)
@@ -68,7 +68,7 @@ export function BottomNav() {
               href={tab.href}
               aria-current={active ? 'page' : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${
-                active ? 'text-[#0B7D59]' : 'text-[#51736E]'
+                active ? 'text-brand-strong' : 'text-ink-faint'
               }`}
             >
               {tab.icon}

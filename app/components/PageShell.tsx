@@ -9,7 +9,7 @@ interface PageShellProps {
 
 export function PageShell({ children }: PageShellProps) {
   return (
-    <div className="flex h-screen overflow-hidden bg-[#F5F2EE]">
+    <div className="flex h-screen overflow-hidden bg-page">
       <Sidebar />
       <main id="main-content" className="flex-1 flex flex-col overflow-hidden pb-16 md:pb-0">
         {children}

@@ -11,7 +11,7 @@ const geist = Geist({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#0FA878',
+  themeColor: '#286361',
 }
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function RootLayout({
       <body className="h-full font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-[#1A2520] focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-ink focus:shadow-lg"
         >
           Skip to content
         </a>

@@ -23,7 +23,7 @@ interface Props {
 }
 
 const inputCls =
-  'w-full border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-1.5 text-sm bg-[#E6F4F1] text-[#1A2520] placeholder:text-[#51736E] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30 focus:border-transparent'
+  'w-full border border-line rounded-lg px-3 py-1.5 text-sm bg-field text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-transparent'
 
 interface EditData {
   job_title: string
@@ -202,17 +202,17 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
         <div aria-hidden="true" className="w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 mb-1 md:hidden flex-shrink-0" />
 
         {/* Header */}
-        <div className="flex items-start justify-between px-6 py-4 border-b border-[rgba(26,101,90,0.15)]">
+        <div className="flex items-start justify-between px-6 py-4 border-b border-line">
           <div className="flex-1 min-w-0 pr-4">
             {app ? (
               <>
-                <h2 id={`${uid}-title`} className="font-semibold text-[#1A2520] truncate">{app.job_title}</h2>
-                <p className="text-sm text-[#3F786C] mt-0.5">
+                <h2 id={`${uid}-title`} className="font-semibold text-ink truncate">{app.job_title}</h2>
+                <p className="text-sm text-ink-muted mt-0.5">
                   {app.company} · {app.location}
                 </p>
               </>
             ) : (
-              <div className="h-5 w-40 bg-[#E6F4F1] rounded animate-pulse" />
+              <div className="h-5 w-40 bg-subtle rounded animate-pulse" />
             )}
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
@@ -220,7 +220,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
               <>
                 <button
                   onClick={startEditing}
-                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#3F786C] border border-[rgba(26,101,90,0.2)] rounded-lg hover:bg-[#E6F4F1] transition-colors"
+                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-ink-muted border border-line rounded-lg hover:bg-subtle transition-colors"
                 >
                   <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none">
                     <path
@@ -237,7 +237,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                   onClick={() => setConfirmDelete(true)}
                   type="button"
                   aria-label="Delete application"
-                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#F5E8E8] text-[#51736E] hover:text-[#C0392B] transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-danger-subtle text-ink-faint hover:text-danger transition-colors"
                   title="Delete application"
                 >
                   <svg aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -251,7 +251,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                 onClick={onClose}
                 type="button"
                 aria-label="Close"
-                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#E6F4F1] text-[#3F786C] transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-subtle text-ink-muted transition-colors"
               >
                 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -264,7 +264,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
         {/* Body */}
         {loading && (
           <div className="flex-1 flex items-center justify-center">
-            <div role="status" aria-label="Loading" className="w-6 h-6 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin" />
+            <div role="status" aria-label="Loading" className="w-6 h-6 border-2 border-line border-t-ink-muted rounded-full animate-spin" />
           </div>
         )}
 
@@ -296,7 +296,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                       href={app.job_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs px-3 py-1.5 rounded-full border border-[rgba(26,101,90,0.15)] text-[#3F786C] hover:bg-[#E6F4F1] transition-colors"
+                      className="text-xs px-3 py-1.5 rounded-full border border-line text-ink-muted hover:bg-subtle transition-colors"
                     >
                       View job posting ↗
                     </a>
@@ -306,7 +306,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                       href={app.company_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs px-3 py-1.5 rounded-full border border-[rgba(26,101,90,0.15)] text-[#3F786C] hover:bg-[#E6F4F1] transition-colors"
+                      className="text-xs px-3 py-1.5 rounded-full border border-line text-ink-muted hover:bg-subtle transition-colors"
                     >
                       Company website ↗
                     </a>
@@ -316,34 +316,34 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
 
               {app.notes && (
                 <div>
-                  <p className="text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-2">
+                  <p className="text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-2">
                     Notes
                   </p>
-                  <p className="text-sm text-[#1A2520] whitespace-pre-wrap leading-relaxed">
+                  <p className="text-sm text-ink whitespace-pre-wrap leading-relaxed">
                     {app.notes}
                   </p>
                 </div>
               )}
 
               <div>
-                <p className="text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-3">
+                <p className="text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-3">
                   Timeline
                 </p>
-                <ol className="relative border-l border-[rgba(26,101,90,0.15)] space-y-4 ml-2">
+                <ol className="relative border-l border-line space-y-4 ml-2">
                   {app.status_history.map((entry, i) => (
                     <li key={entry.id} className="ml-5">
                       <span
                         className={`absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full ring-2 ring-white text-[10px] font-semibold ${
                           i === app.status_history.length - 1
-                            ? 'bg-[#0B7D59] text-white'
-                            : 'bg-[#E6F4F1] text-[#3F786C]'
+                            ? 'bg-brand-strong text-white'
+                            : 'bg-subtle text-ink-muted'
                         }`}
                       >
                         {i + 1}
                       </span>
                       <div className="flex items-center gap-2 flex-wrap">
                         <StatusBadge status={entry.status} />
-                        <time className="text-xs text-[#3F786C]">
+                        <time className="text-xs text-ink-muted">
                           {new Date(entry.changed_at).toLocaleString('en-AU', {
                             timeZone: 'Australia/Sydney',
                             day: 'numeric',
@@ -355,7 +355,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                         </time>
                       </div>
                       {entry.note && (
-                        <p className="mt-1 text-xs text-[#3F786C] italic">{entry.note}</p>
+                        <p className="mt-1 text-xs text-ink-muted italic">{entry.note}</p>
                       )}
                     </li>
                   ))}
@@ -370,14 +370,14 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
           <div className="flex-1 overflow-y-auto">
             <div className="p-6 space-y-4">
               {editError && (
-                <p role="alert" className="text-sm text-[#C0392B] bg-[#F5E8E8] border border-[rgba(192,57,43,0.2)] rounded-lg px-3 py-2">
+                <p role="alert" className="text-sm text-danger bg-danger-subtle border border-danger/20 rounded-lg px-3 py-2">
                   {editError}
                 </p>
               )}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor={`${uid}-job-title`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Job Title</label>
+                  <label htmlFor={`${uid}-job-title`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Job Title</label>
                   <input
                     id={`${uid}-job-title`}
                     value={editData.job_title}
@@ -386,7 +386,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                   />
                 </div>
                 <div>
-                  <label htmlFor={`${uid}-company`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Company</label>
+                  <label htmlFor={`${uid}-company`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Company</label>
                   <input
                     id={`${uid}-company`}
                     value={editData.company}
@@ -398,7 +398,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor={`${uid}-location`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Location</label>
+                  <label htmlFor={`${uid}-location`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Location</label>
                   <input
                     id={`${uid}-location`}
                     value={editData.location}
@@ -407,7 +407,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                   />
                 </div>
                 <div>
-                  <label htmlFor={`${uid}-date-applied`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Date Applied</label>
+                  <label htmlFor={`${uid}-date-applied`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Date Applied</label>
                   <input
                     id={`${uid}-date-applied`}
                     type="date"
@@ -420,7 +420,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label htmlFor={`${uid}-platform`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Platform</label>
+                  <label htmlFor={`${uid}-platform`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Platform</label>
                   <select
                     id={`${uid}-platform`}
                     value={editData.platform_id}
@@ -434,7 +434,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                   </select>
                 </div>
                 <div>
-                  <label htmlFor={`${uid}-job-type`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Job Type</label>
+                  <label htmlFor={`${uid}-job-type`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Job Type</label>
                   <select
                     id={`${uid}-job-type`}
                     value={editData.job_type}
@@ -448,7 +448,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                   </select>
                 </div>
                 <div>
-                  <label htmlFor={`${uid}-work-mode`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Work Mode</label>
+                  <label htmlFor={`${uid}-work-mode`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Work Mode</label>
                   <select
                     id={`${uid}-work-mode`}
                     value={editData.work_mode}
@@ -464,7 +464,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor={`${uid}-job-url`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Job URL</label>
+                  <label htmlFor={`${uid}-job-url`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Job URL</label>
                   <input
                     id={`${uid}-job-url`}
                     type="url"
@@ -475,7 +475,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
                   />
                 </div>
                 <div>
-                  <label htmlFor={`${uid}-company-url`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Company URL</label>
+                  <label htmlFor={`${uid}-company-url`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Company URL</label>
                   <input
                     id={`${uid}-company-url`}
                     type="url"
@@ -488,7 +488,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
               </div>
 
               <div>
-                <label htmlFor={`${uid}-salary-range`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Salary Range</label>
+                <label htmlFor={`${uid}-salary-range`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Salary Range</label>
                 <input
                   id={`${uid}-salary-range`}
                   value={editData.salary_range}
@@ -499,7 +499,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
               </div>
 
               <div>
-                <label htmlFor={`${uid}-notes`} className="block text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-1">Notes</label>
+                <label htmlFor={`${uid}-notes`} className="block text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-1">Notes</label>
                 <textarea
                   id={`${uid}-notes`}
                   rows={4}
@@ -515,14 +515,14 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
 
         {/* Footer: status update (view mode) */}
         {!loading && app && !isEditing && (
-          <div className="px-6 py-4 border-t border-[rgba(26,101,90,0.15)] space-y-2">
-            <label htmlFor={`${uid}-update-status`} className="block text-xs font-medium text-[#3F786C]">Update status</label>
+          <div className="px-6 py-4 border-t border-line space-y-2">
+            <label htmlFor={`${uid}-update-status`} className="block text-xs font-medium text-ink-muted">Update status</label>
             <div className="flex gap-2">
               <select
                 id={`${uid}-update-status`}
                 value={newStatus}
                 onChange={(e) => setNewStatus(e.target.value as ApplicationStatus)}
-                className="flex-1 border border-[rgba(26,101,90,0.15)] rounded-lg px-3 py-2 text-sm text-[#1A2520] bg-[#E6F4F1] focus:outline-none focus:ring-2 focus:ring-[#0FA878]/30"
+                className="flex-1 border border-line rounded-lg px-3 py-2 text-sm text-ink bg-field focus:outline-none focus:ring-2 focus:ring-brand/30"
               >
                 {ALL_STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -533,7 +533,7 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
               <button
                 onClick={handleStatusUpdate}
                 disabled={updating || newStatus === app.current_status}
-                className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-40 flex items-center gap-1.5"
+                className="px-4 py-2 text-sm font-medium text-white bg-brand-strong rounded-lg hover:bg-brand-strong-hover transition-colors disabled:opacity-40 flex items-center gap-1.5"
               >
                 {updating && (
                   <span aria-hidden="true" className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -546,18 +546,18 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
 
         {/* Footer: edit actions */}
         {!loading && app && isEditing && (
-          <div className="px-6 py-4 border-t border-[rgba(26,101,90,0.15)] flex gap-2 justify-end">
+          <div className="px-6 py-4 border-t border-line flex gap-2 justify-end">
             <button
               onClick={cancelEditing}
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-[#1A6B5A] border border-[#1A6B5A] rounded-lg hover:bg-[#E6F4F1] transition-colors"
+              className="px-4 py-2 text-sm font-medium text-brand-strong border border-brand-strong rounded-lg hover:bg-subtle transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleSave}
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg hover:bg-[#09684A] transition-colors disabled:opacity-60 flex items-center gap-1.5"
+              className="px-4 py-2 text-sm font-medium text-white bg-brand-strong rounded-lg hover:bg-brand-strong-hover transition-colors disabled:opacity-60 flex items-center gap-1.5"
             >
               {saving && (
                 <span aria-hidden="true" className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -584,10 +584,10 @@ export function ApplicationDetailPanel({ applicationId, onClose, onStatusUpdated
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[10px] font-semibold text-[#3F786C] uppercase tracking-wider mb-0.5">
+      <dt className="text-[10px] font-semibold text-ink-muted uppercase tracking-wider mb-0.5">
         {label}
       </dt>
-      <dd className="text-sm text-[#1A2520]">{value}</dd>
+      <dd className="text-sm text-ink">{value}</dd>
     </div>
   )
 }

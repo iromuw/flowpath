@@ -16,12 +16,12 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   return (
     <PageShell>
       {/* Topbar */}
-      <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 py-3.5 flex-shrink-0">
-        <h1 className="text-base font-medium text-[#1A2520]">Settings</h1>
+      <div className="bg-white border-b border-line px-6 py-3.5 flex-shrink-0">
+        <h1 className="text-base font-medium text-ink">Settings</h1>
       </div>
 
       {/* Tabs — below lg only; the expanded sidebar shows the settings sub-nav instead */}
-      <div className="lg:hidden bg-white border-b border-[rgba(26,101,90,0.15)] px-6 flex-shrink-0 overflow-x-auto">
+      <div className="lg:hidden bg-white border-b border-line px-6 flex-shrink-0 overflow-x-auto">
         <nav aria-label="Settings" className="flex gap-1">
           {TABS.map((tab) => {
             const active = pathname === tab.href
@@ -32,8 +32,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                 aria-current={active ? 'page' : undefined}
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                   active
-                    ? 'border-[#0FA878] text-[#0B7D59]'
-                    : 'border-transparent text-[#3F786C] hover:text-[#1A2520]'
+                    ? 'border-brand text-brand-strong'
+                    : 'border-transparent text-ink-muted hover:text-ink'
                 }`}
               >
                 {tab.label}

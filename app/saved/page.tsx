@@ -171,11 +171,11 @@ function SavedJobsContent() {
   return (
     <PageShell>
       {/* Topbar */}
-      <div className="bg-white border-b border-[rgba(26,101,90,0.15)] px-6 py-3.5 flex items-center justify-between flex-shrink-0">
-        <h1 className="text-base font-medium text-[#1A2520]">Saved Jobs</h1>
+      <div className="bg-white border-b border-line px-6 py-3.5 flex items-center justify-between flex-shrink-0">
+        <h1 className="text-base font-medium text-ink">Saved Jobs</h1>
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
+          className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-brand-strong rounded-lg transition-colors hover:bg-brand-strong-hover"
         >
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
             <path d="M7 2v10M2 7h10" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
@@ -191,23 +191,23 @@ function SavedJobsContent() {
             <div
               role="status"
               aria-label="Loading"
-              className="w-7 h-7 border-2 border-[rgba(26,101,90,0.15)] border-t-[#3F786C] rounded-full animate-spin"
+              className="w-7 h-7 border-2 border-line border-t-ink-muted rounded-full animate-spin"
             />
           </div>
         ) : savedJobs.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
-            <div className="w-12 h-12 rounded-xl bg-[#E6F4F1] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-subtle flex items-center justify-center">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                <path d="M5 3h12a1 1 0 0 1 1 1v15l-7-4-7 4V4a1 1 0 0 1 1-1z" stroke="#3F786C" strokeWidth="1.5" strokeLinejoin="round" />
+                <path d="M5 3h12a1 1 0 0 1 1 1v15l-7-4-7 4V4a1 1 0 0 1 1-1z" stroke="var(--color-ink-muted)" strokeWidth="1.5" strokeLinejoin="round" />
               </svg>
             </div>
             <div>
-              <p className="text-sm font-medium text-[#1A2520]">No saved jobs yet</p>
-              <p className="text-xs text-[#3F786C] mt-1">You&apos;ll be able to save jobs here before applying.</p>
+              <p className="text-sm font-medium text-ink">No saved jobs yet</p>
+              <p className="text-xs text-ink-muted mt-1">You&apos;ll be able to save jobs here before applying.</p>
             </div>
             <button
               onClick={() => setShowModal(true)}
-              className="mt-1 px-4 py-2 text-sm font-medium text-white bg-[#0B7D59] rounded-lg transition-colors hover:bg-[#09684A]"
+              className="mt-1 px-4 py-2 text-sm font-medium text-white bg-brand-strong rounded-lg transition-colors hover:bg-brand-strong-hover"
             >
               + Save job
             </button>
@@ -224,8 +224,8 @@ function SavedJobsContent() {
                     onClick={() => updateUrl({ filter: f.key, page: 1 })}
                     className={`text-[11px] px-2.5 py-1 rounded-full border transition-colors whitespace-nowrap ${
                       filter === f.key
-                        ? 'text-white bg-[#0B7D59] border-transparent'
-                        : 'border-[rgba(26,101,90,0.15)] text-[#3F786C] bg-transparent hover:bg-[#E6F4F1]'
+                        ? 'text-white bg-brand-strong border-transparent'
+                        : 'border-line text-ink-muted bg-transparent hover:bg-subtle'
                     }`}
                   >
                     {f.label} <span className="tabular-nums opacity-70">{counts[f.key]}</span>
@@ -233,19 +233,19 @@ function SavedJobsContent() {
                 ))}
               </div>
               {selectedJobs.length > 0 && (
-                <div className="flex items-center gap-2 text-xs text-[#3F786C]">
+                <div className="flex items-center gap-2 text-xs text-ink-muted">
                   <span aria-live="polite">{selectedJobs.length} selected</span>
                   <button
                     type="button"
                     onClick={() => setSelectedIds(new Set())}
-                    className="px-2.5 py-1 rounded-lg hover:text-[#1A2520] transition-colors"
+                    className="px-2.5 py-1 rounded-lg hover:text-ink transition-colors"
                   >
                     Clear
                   </button>
                   <button
                     type="button"
                     onClick={() => void dismiss(selectedJobs)}
-                    className="px-2.5 py-1 font-medium text-[#C0392B] border border-[rgba(192,57,43,0.3)] rounded-lg hover:bg-[#F5E8E8] transition-colors"
+                    className="px-2.5 py-1 font-medium text-danger border border-danger/30 rounded-lg hover:bg-danger-subtle transition-colors"
                   >
                     Dismiss {selectedJobs.length}
                   </button>
@@ -253,7 +253,7 @@ function SavedJobsContent() {
               )}
             </div>
             {filtered.length === 0 ? (
-              <p className="py-12 text-center text-sm text-[#3F786C]">No jobs in this view</p>
+              <p className="py-12 text-center text-sm text-ink-muted">No jobs in this view</p>
             ) : (
               <SavedJobsTable
                 jobs={visible}
